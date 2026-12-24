@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Meadow Moo">
+  <meta name="theme-color" content="#4f8a4b">
+  <title>Meadow Moo — Cow Simulator</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="phase-day">
+  <div id="app" class="app-shell">
+    <!-- Top Header & Day/Night Switch -->
+    <header class="top-bar" role="banner">
+      <div class="brand-group">
+        <div class="brand-title-row">
+          <span class="cow-badge" aria-hidden="true">🐄</span>
+          <div>
+            <h1 class="game-title">Meadow Moo</h1>
+            <div class="day-counter">
+              <span id="day-label">Day 1</span>
+              <span class="dot-sep">•</span>
+              <span id="phase-label">Sunny Day</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <!-- Day / Night Switch -->
+        <button id="day-night-toggle" class="day-night-switch" type="button" role="switch" aria-checked="false" aria-label="Switch between Day and Night">
+          <span class="switch-track">
+            <span class="switch-icon switch-sun" aria-hidden="true">☀️</span>
+            <span class="switch-icon switch-moon" aria-hidden="true">🌙</span>
+            <span class="switch-thumb"></span>
+          </span>
+          <span id="switch-text" class="switch-label">Day</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="sound-toggle" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle Sound">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+
+        <!-- Herd / Farm Info -->
+        <button id="herd-btn" class="icon-btn" type="button" aria-label="View herd and calves" title="Herd & Calves">
+          <span aria-hidden="true">🐮</span>
+          <span id="calf-badge" class="mini-badge">0</span>
+        </button>
+
+        <!-- Shop / Upgrades -->
+        <button id="shop-btn" class="icon-btn" type="button" aria-label="Open Farm Shop" title="Farm Shop">
+          <span aria-hidden="true">🧺</span>
+        </button>
+
+        <!-- Help & System Compatibility -->
+        <button id="info-btn" class="icon-btn" type="button" aria-label="Help and compatibility info" title="Help & Compatibility">
+          <span aria-hidden="true">ℹ️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Resource Strip -->
+    <section class="resource-strip" aria-label="Farm resources">
+      <div class="resource-pill" title="Fresh Milk Bottles">
+        <span class="res-icon" aria-hidden="true">🥛</span>
+        <span class="res-val" id="milk-count">0</span>
+        <span class="res-name">Milk</span>
+      </div>
+      <div class="resource-pill" title="Farm Coins">
+        <span class="res-icon" aria-hidden="true">🪙</span>
+        <span class="res-val" id="coin-count">25</span>
+        <span class="res-name">Coins</span>
+      </div>
+      <div class="resource-pill" title="Calves Raised">
+        <span class="res-icon" aria-hidden="true">🐾</span>
+        <span class="res-val" id="herd-count">0</span>
+        <span class="res-name">Calves</span>
+      </div>
+      <div class="resource-pill status-pill" id="cow-mood-pill" title="Current Cow Status">
+        <span class="res-icon" id="mood-icon" aria-hidden="true">😊</span>
+        <span class="res-val" id="cow-mood-text">Content</span>
+      </div>
+    </section>
+
+    <!-- Wake-Up Milking Prompt Banner (Shown when cow wakes up) -->
+    <div id="wakeup-banner" class="wakeup-banner hidden" role="alert" aria-live="assertive">
+      <div class="wakeup-content">
+        <span class="wakeup-emoji" aria-hidden="true">🌅🥛</span>
+        <div class="wakeup-text">
+          <strong id="wakeup-title">Good Morning! Bella woke up!</strong>
+          <p id="wakeup-message">Mooo! Bella had a restful sleep and needs to be milked.</p>
+        </div>
+      </div>
+      <div class="wakeup-actions">
+        <button id="wakeup-milk-btn" class="btn-primary btn-sm" type="button">Milk Now</button>
+        <button id="wakeup-dismiss-btn" class="btn-ghost btn-sm" type="button" aria-label="Dismiss reminder">Later</button>
+      </div>
+    </div>
+
+    <!-- Main Interactive Pasture Canvas Area -->
+    <main class="stage-wrap">
+      <div class="canvas-frame" id="canvas-frame">
+        <canvas id="pasture-canvas" aria-label="Interactive cow pasture"></canvas>
+
+        <!-- Floating Event Toast -->
+        <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+        <!-- Pregnancy / Bull Visit Status Chip -->
+        <div id="event-chip" class="event-chip hidden">
+          <span id="event-chip-icon" aria-hidden="true">🐂</span>
+          <span id="event-chip-text">Barnaby the Bull is visiting!</span>
+        </div>
+
+        <!-- Interactive Milking Mini-Overlay -->
+        <div id="milking-panel" class="milking-panel hidden" role="dialog" aria-label="Milking Bella">
+          <div class="milking-header">
+            <span class="milking-title">🥛 Milking <span id="milking-cow-name">Bella</span></span>
+            <button id="milking-close" class="close-x" type="button" aria-label="Stop milking">✕</button>
+          </div>
+          <p class="milking-hint">Tap or hold the Milk button (or press Space) to fill the bucket!</p>
+          <div class="bucket-meter">
+            <div id="bucket-fill" class="bucket-fill" style="width: 0%"></div>
+            <span id="bucket-pct" class="bucket-pct">0%</span>
+          </div>
+          <button id="pump-milk-btn" class="btn-milk-pump" type="button">
+            <span>💧 Squeeze &amp; Milk!</span>
+          </button>
+        </div>
+
+        <!-- On-Command Moo Floating Quick Button -->
+        <button id="moo-btn" class="moo-fab" type="button" aria-label="Make the cow moo">
+          <span class="moo-fab-icon" aria-hidden="true">📣</span>
+          <span class="moo-fab-text">MOO!</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Cow Care Stats Bars -->
+    <section class="stats-panel" aria-label="Cow vital needs">
+      <div class="stat-item" data-stat="hunger">
+        <div class="stat-head">
+          <span>🌾 Food</span>
+          <span id="stat-hunger-val">85%</span>
+        </div>
+        <div class="bar-track"><div id="bar-hunger" class="bar-fill bar-food" style="width: 85%"></div></div>
+      </div>
+
+      <div class="stat-item" data-stat="thirst">
+        <div class="stat-head">
+          <span>💧 Water</span>
+          <span id="stat-thirst-val">85%</span>
+        </div>
+        <div class="bar-track"><div id="bar-thirst" class="bar-fill bar-water" style="width: 85%"></div></div>
+      </div>
+
+      <div class="stat-item" data-stat="milk">
+        <div class="stat-head">
+          <span>🥛 Milk</span>
+          <span id="stat-milk-val">55%</span>
+        </div>
+        <div class="bar-track"><div id="bar-milk" class="bar-fill bar-milk" style="width: 55%"></div></div>
+      </div>
+
+      <div class="stat-item" data-stat="happiness">
+        <div class="stat-head">
+          <span>❤️ Happy</span>
+          <span id="stat-happiness-val">80%</span>
+        </div>
+        <div class="bar-track"><div id="bar-happiness" class="bar-fill bar-happy" style="width: 80%"></div></div>
+      </div>
+
+      <div class="stat-item" data-stat="cleanliness">
+        <div class="stat-head">
+          <span>✨ Clean</span>
+          <span id="stat-cleanliness-val">90%</span>
+        </div>
+        <div class="bar-track"><div id="bar-cleanliness" class="bar-fill bar-clean" style="width: 90%"></div></div>
+      </div>
+
+      <div class="stat-item" data-stat="energy">
+        <div class="stat-head">
+          <span>⚡ Rest</span>
+          <span id="stat-energy-val">90%</span>
+        </div>
+        <div class="bar-track"><div id="bar-energy" class="bar-fill bar-energy" style="width: 90%"></div></div>
+      </div>
+    </section>
+
+    <!-- Bottom Action Dock -->
+    <nav class="action-dock" aria-label="Cow care actions">
+      <button id="act-milk" class="action-btn action-milk" type="button">
+        <span class="act-icon" aria-hidden="true">🥛</span>
+        <span class="act-label">Milk</span>
+      </button>
+      <button id="act-feed" class="action-btn" type="button">
+        <span class="act-icon" aria-hidden="true">🌾</span>
+        <span class="act-label">Feed Hay</span>
+      </button>
+      <button id="act-water" class="action-btn" type="button">
+        <span class="act-icon" aria-hidden="true">💧</span>
+        <span class="act-label">Water</span>
+      </button>
+      <button id="act-pet" class="action-btn" type="button">
+        <span class="act-icon" aria-hidden="true">🪥</span>
+        <span class="act-label">Brush</span>
+      </button>
+      <button id="act-clean" class="action-btn" type="button">
+        <span class="act-icon" aria-hidden="true">🧹</span>
+        <span class="act-label">Clean</span>
+      </button>
+      <button id="act-bull" class="action-btn action-bull" type="button" title="Ring pasture bell to invite Barnaby the Bull">
+        <span class="act-icon" aria-hidden="true">🐂</span>
+        <span class="act-label">Call Bull</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Herd & Calves Modal -->
+  <div id="modal-herd" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-herd-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-herd-title">🐮 Your Pasture Herd</h2>
+        <button class="close-x modal-close" data-close="modal-herd" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cow-profile-box">
+          <div class="cow-profile-row">
+            <strong>Mother Cow:</strong>
+            <input id="cow-name-input" type="text" maxlength="16" value="Bella" aria-label="Cow name" class="name-input">
+            <button id="save-name-btn" class="btn-secondary btn-sm" type="button">Rename</button>
+          </div>
+          <p id="breeding-status-text" class="muted-note">Healthy cows welcome visits from Barnaby the Bull during the day!</p>
+        </div>
+
+        <h3 class="subhead">Calves in the Pasture (<span id="modal-calf-count">0</span>/4 active)</h3>
+        <div id="calf-list" class="calf-list">
+          <p class="empty-state">No calves yet! Keep Bella well-fed and happy during the day — Barnaby the Bull visits occasionally (or tap "Call Bull").</p>
+        </div>
+        <p id="total-calves-note" class="muted-note">Total calves raised: 0</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Farm Shop & Dairy Stand Modal -->
+  <div id="modal-shop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-shop-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-shop-title">🧺 Dairy Stand &amp; Farm Shop</h2>
+        <button class="close-x modal-close" data-close="modal-shop" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="shop-sell-box">
+          <div>
+            <strong>Sell Fresh Milk</strong>
+            <p class="muted-note">You have <span id="shop-milk-count">0</span> bottles (8 🪙 each).</p>
+          </div>
+          <button id="sell-milk-btn" class="btn-primary btn-sm" type="button">Sell All</button>
+        </div>
+
+        <h3 class="subhead">Treats &amp; Upgrades</h3>
+        <div class="shop-grid">
+          <div class="shop-item">
+            <div>
+              <strong>🍎 Sweet Apple Treat</strong>
+              <p class="muted-note">+35 Food, +25 Happiness, instant happy moo!</p>
+            </div>
+            <button class="btn-secondary btn-sm" id="buy-apple" type="button">10 🪙</button>
+          </div>
+          <div class="shop-item">
+            <div>
+              <strong>🪣 Automatic Waterer</strong>
+              <p class="muted-note">Slows thirst drain by 45% permanently.</p>
+            </div>
+            <button class="btn-secondary btn-sm" id="buy-waterer" type="button">40 🪙</button>
+          </div>
+          <div class="shop-item">
+            <div>
+              <strong>🍀 Clover Pasture</strong>
+              <p class="muted-note">Rich clover boosts milk production by 35%.</p>
+            </div>
+            <button class="btn-secondary btn-sm" id="buy-clover" type="button">60 🪙</button>
+          </div>
+          <div class="shop-item">
+            <div>
+              <strong>🔔 Brass Cowbell</strong>
+              <p class="muted-note">Keeps Bella happier &amp; attracts Barnaby more often.</p>
+            </div>
+            <button class="btn-secondary btn-sm" id="buy-bell" type="button">50 🪙</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info, Controls & Compatibility Modal -->
+  <div id="modal-info" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-info-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-info-title">ℹ️ How to Play &amp; Compatibility</h2>
+        <button class="close-x modal-close" data-close="modal-info" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body info-body">
+        <h3 class="subhead">How to Care for Your Cow</h3>
+        <ul class="info-list">
+          <li><strong>Feed, Water, Brush &amp; Clean:</strong> Keep all needs healthy so Bella produces plenty of creamy milk. You can also tap directly on Bella, calves, or pasture messes!</li>
+          <li><strong>Milking:</strong> Tap <em>Milk</em> when Bella's milk bar is at least 35% full. When she wakes up each morning, she will moo and ask to be milked!</li>
+          <li><strong>Day &amp; Night Switch:</strong> Use the top Sun/Moon switch anytime to tuck Bella in for sleep at night or wake her up for a fresh morning.</li>
+          <li><strong>Moo on Command:</strong> Press the <em>MOO!</em> button (or key <code>M</code>) anytime. Bella also moos naturally throughout the day.</li>
+          <li><strong>Bull &amp; Calves:</strong> Barnaby the Bull occasionally strolls over during the day (or tap <em>Call Bull</em> when Bella is healthy). After a cozy gestation period, a spotted calf is born!</li>
+        </ul>
+
+        <h3 class="subhead">Desktop Keyboard Shortcuts</h3>
+        <p class="muted-note">
+          <code>M</code> Moo &nbsp;•&nbsp;
+          <code>Space</code> Milk / Pump &nbsp;•&nbsp;
+          <code>D</code> Day/Night Switch &nbsp;•&nbsp;
+          <code>1</code> Feed &nbsp;•&nbsp;
+          <code>2</code> Water &nbsp;•&nbsp;
+          <code>3</code> Brush &nbsp;•&nbsp;
+          <code>4</code> Clean
+        </p>
+
+        <h3 class="subhead">Cross-Platform &amp; Device Compatibility</h3>
+        <div class="compat-box">
+          <p><strong>Fully Compatible — No Plugins or App Store Needed:</strong></p>
+          <ul class="info-list">
+            <li><strong>iPhone X &amp; Older iPhones:</strong> Compatible with iPhone 8 / iPhone X (iOS 15–16 Safari) and newer. Uses safe-area notch layout, capped Retina canvas scaling, and low-RAM HTML5 2D rendering.</li>
+            <li><strong>Android:</strong> Android 8.0+ with Chrome 80+, Firefox, or Samsung Internet.</li>
+            <li><strong>PC &amp; Mac:</strong> Windows 10/11, macOS 10.15+, Linux (Chrome, Safari, Firefox, Edge).</li>
+            <li><strong>Minimum Specs:</strong> Any device with 2 GB RAM, HTML5 Canvas 2D, and Web Audio API (no WebGL required).</li>
+          </ul>
+        </div>
+
+        <div class="reset-row">
+          <button id="reset-save-btn" class="btn-danger btn-sm" type="button">Reset Farm Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
