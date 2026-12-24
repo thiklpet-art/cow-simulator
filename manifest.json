@@ -1,0 +1,10 @@
+{
+  "name": "Meadow Moo — Cow Simulator",
+  "short_name": "Meadow Moo",
+  "description": "A cozy cross-platform cow simulator. Care for your cow, milk her, welcome visiting bulls, raise calves, and control day and night.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f1e3",
+  "theme_color": "#4f8a4b"
+}
