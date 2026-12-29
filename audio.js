@@ -1,4 +1,4 @@
-/* Meadow Moo — Zero-Dependency Web Audio Synthesizer
+/* Meadow Moo — Web Audio Synthesizer + Custom Moo Playback (Public Domain & Local File)
    Compatible with desktop browsers and older iOS Safari (iPhone X / iOS 15-16). */
 
 (function (global) {
@@ -10,26 +10,49 @@
     this.ctx = null;
     this.muted = false;
     this.noiseBuffer = null;
+
+    // Moo source settings: 'synthetic' | 'online' | 'local'
+    this.mooMode = 'synthetic';
+    this.onlineMoo = null; // { url, title, license, source, format }
+    this.localMoo = null;  // { url, name }
+
+    this.mooPlayer = null;
+    this.previewPlayer = null;
+    this._audioUnlocked = false;
   }
 
   CowAudio.prototype.unlock = function () {
-    if (!AudioCtx) return;
-    if (!this.ctx) {
-      try {
-        this.ctx = new AudioCtx();
-      } catch (e) {
-        return;
+    if (AudioCtx) {
+      if (!this.ctx) {
+        try {
+          this.ctx = new AudioCtx();
+        } catch (e) {
+          // Ignore AudioContext init failure
+        }
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        try {
+          this.ctx.resume();
+        } catch (e) {
+          // Ignore resume rejection if not inside a direct user gesture
+        }
+      }
+      if (!this.noiseBuffer && this.ctx) {
+        this.noiseBuffer = this._createNoiseBuffer();
       }
     }
-    if (this.ctx.state === 'suspended') {
+
+    // Prime reusable HTML5 Audio element on first gesture for iOS Safari
+    if (!this._audioUnlocked && typeof global.Audio === 'function') {
       try {
-        this.ctx.resume();
+        if (!this.mooPlayer) {
+          this.mooPlayer = new global.Audio();
+          this.mooPlayer.preload = 'auto';
+        }
+        this._audioUnlocked = true;
       } catch (e) {
-        // Ignore resume rejection if not inside a direct user gesture
+        // Ignore
       }
-    }
-    if (!this.noiseBuffer && this.ctx) {
-      this.noiseBuffer = this._createNoiseBuffer();
     }
   };
 
@@ -46,6 +69,84 @@
 
   CowAudio.prototype.setMuted = function (flag) {
     this.muted = !!flag;
+    if (this.muted) {
+      this.stopPreview();
+      if (this.mooPlayer) {
+        try { this.mooPlayer.pause(); } catch (e) {}
+      }
+    }
+  };
+
+  CowAudio.prototype.setMooMode = function (mode) {
+    if (mode === 'online' || mode === 'local' || mode === 'synthetic') {
+      this.mooMode = mode;
+    }
+  };
+
+  CowAudio.prototype.setOnlineMoo = function (info) {
+    this.onlineMoo = info && info.url ? info : null;
+  };
+
+  CowAudio.prototype.setLocalMoo = function (info) {
+    this.localMoo = info && info.url ? info : null;
+  };
+
+  CowAudio.prototype.clearLocalMoo = function () {
+    if (this.localMoo && this.localMoo.url && this.localMoo.url.indexOf('blob:') === 0) {
+      try {
+        if (global.URL && global.URL.revokeObjectURL) {
+          global.URL.revokeObjectURL(this.localMoo.url);
+        }
+      } catch (e) {}
+    }
+    this.localMoo = null;
+  };
+
+  CowAudio.prototype.stopPreview = function () {
+    if (this.previewPlayer) {
+      try {
+        this.previewPlayer.pause();
+        this.previewPlayer.currentTime = 0;
+      } catch (e) {}
+      this.previewPlayer = null;
+    }
+  };
+
+  CowAudio.prototype.previewMooUrl = function (url, onEnd, onError) {
+    this.stopPreview();
+    if (!url || typeof global.Audio !== 'function') {
+      if (onError) onError('Audio playback is not supported in this browser.');
+      return;
+    }
+    var player = new global.Audio();
+    player.preload = 'auto';
+    player.src = url;
+    this.previewPlayer = player;
+
+    var finished = false;
+    var finishOnce = function (cb, arg) {
+      if (finished) return;
+      finished = true;
+      if (cb) cb(arg);
+    };
+
+    player.addEventListener('ended', function () {
+      finishOnce(onEnd);
+    });
+    player.addEventListener('error', function () {
+      finishOnce(onError, 'Could not play this audio format in your browser.');
+    });
+
+    try {
+      var p = player.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          finishOnce(onError, 'Playback failed or format not supported on this device.');
+        });
+      }
+    } catch (e) {
+      finishOnce(onError, 'Playback failed.');
+    }
   };
 
   CowAudio.prototype._ready = function () {
@@ -54,8 +155,68 @@
     return !!(this.ctx && this.ctx.state !== 'closed');
   };
 
-  /* Formant-filtered realistic cow / bull / calf moo */
+  CowAudio.prototype._playExternalMoo = function (url, variant) {
+    if (this.muted || !url || typeof global.Audio !== 'function') return false;
+    var self = this;
+    try {
+      if (!this.mooPlayer) {
+        this.mooPlayer = new global.Audio();
+      }
+      var el = this.mooPlayer;
+      el.pause();
+      if (el.src !== url) {
+        el.src = url;
+      }
+      try { el.currentTime = 0; } catch (e) {}
+
+      // Subtle pitch/speed variation for bull, calf, and morning moos
+      var rate = 1.0;
+      if (variant === 'bull') {
+        rate = 0.78;
+      } else if (variant === 'calf') {
+        rate = 1.38;
+      } else if (variant === 'morning') {
+        rate = 1.04;
+      } else {
+        rate = 0.96 + Math.random() * 0.08;
+      }
+
+      try {
+        if ('preservesPitch' in el) el.preservesPitch = false;
+        if ('webkitPreservesPitch' in el) el.webkitPreservesPitch = false;
+        if ('mozPreservesPitch' in el) el.mozPreservesPitch = false;
+        el.playbackRate = rate;
+      } catch (e) {}
+
+      var playPromise = el.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function () {
+          // Graceful fallback to built-in synthetic moo if network/codec fails
+          self.playSyntheticMoo(variant);
+        });
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
+
+  /* Play moo using the currently selected mode (Synthetic, Public Domain online, or Local File) */
   CowAudio.prototype.playMoo = function (variant) {
+    if (this.muted) return;
+    this.unlock();
+
+    if (this.mooMode === 'online' && this.onlineMoo && this.onlineMoo.url) {
+      if (this._playExternalMoo(this.onlineMoo.url, variant)) return;
+    } else if (this.mooMode === 'local' && this.localMoo && this.localMoo.url) {
+      if (this._playExternalMoo(this.localMoo.url, variant)) return;
+    }
+
+    this.playSyntheticMoo(variant);
+  };
+
+  /* Formant-filtered realistic cow / bull / calf synthetic moo */
+  CowAudio.prototype.playSyntheticMoo = function (variant) {
     if (!this._ready()) return;
     var ctx = this.ctx;
     var now = ctx.currentTime + 0.01;
