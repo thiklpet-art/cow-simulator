@@ -12,13 +12,117 @@
     'Acorn', 'Meadow', 'Nutmeg', 'Dandelion', 'Sunny', 'Patch'
   ];
 
-  var CALF_COATS = [
-    { name: 'Holstein', base: '#faf7f0', spot: '#2c2c34', belly: '#ffffff', muzzle: '#f4c6c6' },
-    { name: 'Jersey', base: '#d9a46c', spot: '#9e6836', belly: '#f2d9b8', muzzle: '#e8b9a9' },
-    { name: 'Ayrshire', base: '#f9f5eb', spot: '#b34c2e', belly: '#ffffff', muzzle: '#f2b8b5' },
-    { name: 'Brown Swiss', base: '#9e8470', spot: '#6b5545', belly: '#c9b7a8', muzzle: '#d9c5b8' },
-    { name: 'Belted', base: '#34363d', spot: '#f7f5ee', belly: '#f7f5ee', muzzle: '#877d82' }
+  var COW_BREEDS = [
+    {
+      id: 'holstein',
+      name: 'Holstein Friesian',
+      perk: '+20% faster milk production',
+      base: '#fbf8f1', nightBase: '#9ea6b8',
+      stroke: '#d8cfbe', nightStroke: '#525b70',
+      spot: '#2d2e36', nightSpot: '#1c202b',
+      muzzle: '#f7c6cd', nightMuzzle: '#8f727e',
+      nostril: '#9c6670', nightNostril: '#4f3a43',
+      earInner: '#f2b6bf', nightEarInner: '#7c616e',
+      leg: '#f4efe5', nightLeg: '#9aa2b3',
+      tail: '#f2ede2', nightTail: '#8f96a6',
+      pattern: 'spots', horns: 'small', shaggy: false,
+      milkRate: 1.20, milkPrice: 8, energyDrain: 1.0, careBoost: 1.0, happyBoost: 1.0
+    },
+    {
+      id: 'highland',
+      name: 'Scottish Highland',
+      perk: 'Cozy shaggy coat (-30% energy & hunger drain)',
+      base: '#c96f32', nightBase: '#693c1e',
+      stroke: '#9a4d1e', nightStroke: '#422512',
+      spot: '#a95522', nightSpot: '#542d15',
+      muzzle: '#b87654', nightMuzzle: '#614132',
+      nostril: '#5e3522', nightNostril: '#331d13',
+      earInner: '#d48d63', nightEarInner: '#6e4934',
+      leg: '#b55e28', nightLeg: '#5c3318',
+      tail: '#a95522', nightTail: '#542d15',
+      pattern: 'shaggy', horns: 'wide', shaggy: true,
+      milkRate: 1.0, milkPrice: 8, energyDrain: 0.70, careBoost: 1.0, happyBoost: 1.08
+    },
+    {
+      id: 'jersey',
+      name: 'Jersey',
+      perk: 'Rich creamy milk (+3 coins/bottle)',
+      base: '#d9a46c', nightBase: '#785a3d',
+      stroke: '#b3804c', nightStroke: '#4d3926',
+      spot: '#a67340', nightSpot: '#593e24',
+      muzzle: '#54453d', nightMuzzle: '#2e2623',
+      nostril: '#2b221e', nightNostril: '#171210',
+      earInner: '#cfa078', nightEarInner: '#6b533e',
+      leg: '#cca06e', nightLeg: '#6e563c',
+      tail: '#b88551', nightTail: '#61472c',
+      pattern: 'fawn', horns: 'curved', shaggy: false,
+      milkRate: 1.0, milkPrice: 11, energyDrain: 1.0, careBoost: 1.0, happyBoost: 1.0
+    },
+    {
+      id: 'brown_swiss',
+      name: 'Brown Swiss',
+      perk: '+15% milk speed & calmer mood',
+      base: '#9c8675', nightBase: '#574b44',
+      stroke: '#786557', nightStroke: '#3b322d',
+      spot: '#7a6657', nightSpot: '#423832',
+      muzzle: '#544c47', nightMuzzle: '#2e2a29',
+      nostril: '#262220', nightNostril: '#141212',
+      earInner: '#d9c6b4', nightEarInner: '#786e67',
+      leg: '#8c7666', nightLeg: '#4d413a',
+      tail: '#7d6859', nightTail: '#453a33',
+      pattern: 'alpine', horns: 'medium', shaggy: false,
+      milkRate: 1.15, milkPrice: 8, energyDrain: 0.92, careBoost: 1.0, happyBoost: 1.18
+    },
+    {
+      id: 'belted',
+      name: 'Belted Galloway',
+      perk: '+25% happiness from brushing & pets',
+      base: '#31333b', nightBase: '#1b1d26',
+      stroke: '#1f2026', nightStroke: '#101218',
+      spot: '#faf7f0', nightSpot: '#9ba3b5',
+      muzzle: '#4d4a52', nightMuzzle: '#2a2830',
+      nostril: '#1e1d24', nightNostril: '#101014',
+      earInner: '#5e5861', nightEarInner: '#343138',
+      leg: '#2b2d34', nightLeg: '#171921',
+      tail: '#2b2d34', nightTail: '#171921',
+      pattern: 'belt', horns: 'none', shaggy: true,
+      milkRate: 1.0, milkPrice: 8, energyDrain: 0.95, careBoost: 1.0, happyBoost: 1.25
+    },
+    {
+      id: 'ayrshire',
+      name: 'Ayrshire',
+      perk: '+15% faster food, water & care recovery',
+      base: '#faf5ea', nightBase: '#9ca3b5',
+      stroke: '#d6cbb8', nightStroke: '#50586c',
+      spot: '#a8442a', nightSpot: '#5c2619',
+      muzzle: '#f0b8b5', nightMuzzle: '#8a6b73',
+      nostril: '#915b58', nightNostril: '#4c3438',
+      earInner: '#ebb1ae', nightEarInner: '#7d6068',
+      leg: '#f2ece0', nightLeg: '#949cad',
+      tail: '#f0e9dc', nightTail: '#8f97a8',
+      pattern: 'speckled', horns: 'lyre', shaggy: false,
+      milkRate: 1.05, milkPrice: 8, energyDrain: 1.0, careBoost: 1.15, happyBoost: 1.0
+    }
   ];
+
+  var LEGACY_COAT_TO_BREED = ['holstein', 'jersey', 'ayrshire', 'brown_swiss', 'belted'];
+
+  function getBreedById(id) {
+    for (var i = 0; i < COW_BREEDS.length; i++) {
+      if (COW_BREEDS[i].id === id) return COW_BREEDS[i];
+    }
+    return COW_BREEDS[0];
+  }
+
+  function breedSwatchBackground(breed) {
+    if (breed.pattern === 'belt') {
+      return 'linear-gradient(90deg, ' + breed.base + ' 32%, ' + breed.spot + ' 32%, ' + breed.spot + ' 68%, ' + breed.base + ' 68%)';
+    }
+    if (breed.pattern === 'shaggy' || breed.pattern === 'fawn' || breed.pattern === 'alpine') {
+      return 'linear-gradient(135deg, ' + breed.base + ' 55%, ' + breed.spot + ' 100%)';
+    }
+    return 'radial-gradient(circle at 35% 35%, ' + breed.spot + ' 34%, ' + breed.base + ' 36%)';
+  }
 
   function clamp(val, min, max) {
     return val < min ? min : (val > max ? max : val);
@@ -42,12 +146,17 @@
   function defaultState() {
     return {
       cowName: 'Bella',
+      cowBreed: 'holstein',
+      bullName: 'Barnaby',
+      bullGateMode: 'occasional', // 'manual' | 'occasional' | 'frequent'
       day: 1,
       isNight: false,
       milkBottles: 0,
       coins: 25,
       totalCalvesRaised: 0,
       needsMorningMilk: false,
+      reservePendingMilk: 0,
+      reservePendingCoins: 0,
       upgrades: {
         waterer: false,
         clover: false,
@@ -65,6 +174,7 @@
         bullCooldown: 18
       },
       calves: [],
+      reserveCattle: [],
       manures: [],
       mooSound: {
         mode: 'synthetic',
@@ -165,6 +275,9 @@
     this.lastFrame = 0;
     this.uiSyncTimer = 0;
 
+    // Pasture view runtime ('home' | 'reserve')
+    this.activePasture = 'home';
+
     // Moo sound search & local file runtime
     this.mooSearch = {
       results: [],
@@ -177,11 +290,13 @@
     this._testAudioEl = typeof document.createElement === 'function' ? document.createElement('audio') : null;
 
     this._initCalfVisuals();
+    this._initReserveVisuals();
     this._applyMooSoundToAudio();
     this._bindDOM();
     this._applyPhaseToDOM();
     this._resizeCanvas();
     this.syncMooBarUI();
+    this.syncPastureUI();
     this.syncUI();
 
     if (this.state.needsMorningMilk && !this.state.isNight) {
@@ -206,12 +321,19 @@
       var parsed = JSON.parse(raw);
       if (!parsed || !parsed.cow) return base;
       base.cowName = typeof parsed.cowName === 'string' && parsed.cowName.trim() ? parsed.cowName.trim().slice(0, 16) : 'Bella';
+      base.cowBreed = typeof parsed.cowBreed === 'string' ? getBreedById(parsed.cowBreed).id : 'holstein';
+      base.bullName = typeof parsed.bullName === 'string' && parsed.bullName.trim() ? parsed.bullName.trim().slice(0, 16) : 'Barnaby';
+      if (parsed.bullGateMode === 'manual' || parsed.bullGateMode === 'occasional' || parsed.bullGateMode === 'frequent') {
+        base.bullGateMode = parsed.bullGateMode;
+      }
       base.day = typeof parsed.day === 'number' && parsed.day >= 1 ? parsed.day : 1;
       base.isNight = !!parsed.isNight;
       base.milkBottles = typeof parsed.milkBottles === 'number' ? parsed.milkBottles : 0;
       base.coins = typeof parsed.coins === 'number' ? parsed.coins : 25;
       base.totalCalvesRaised = typeof parsed.totalCalvesRaised === 'number' ? parsed.totalCalvesRaised : 0;
       base.needsMorningMilk = !!parsed.needsMorningMilk;
+      base.reservePendingMilk = typeof parsed.reservePendingMilk === 'number' ? Math.max(0, parsed.reservePendingMilk) : 0;
+      base.reservePendingCoins = typeof parsed.reservePendingCoins === 'number' ? Math.max(0, parsed.reservePendingCoins) : 0;
       if (parsed.upgrades) {
         base.upgrades.waterer = !!parsed.upgrades.waterer;
         base.upgrades.clover = !!parsed.upgrades.clover;
@@ -227,7 +349,28 @@
       base.cow.pregnancyProgress = typeof parsed.cow.pregnancyProgress === 'number' ? clamp(parsed.cow.pregnancyProgress, 0, 100) : 0;
       base.cow.bullCooldown = typeof parsed.cow.bullCooldown === 'number' ? Math.max(0, parsed.cow.bullCooldown) : 15;
       if (Array.isArray(parsed.calves)) {
-        base.calves = parsed.calves.slice(0, 4);
+        base.calves = parsed.calves.slice(0, 4).map(function (c) {
+          var bId = c.breedId ? getBreedById(c.breedId).id : LEGACY_COAT_TO_BREED[(c.coatIndex || 0) % LEGACY_COAT_TO_BREED.length];
+          return {
+            id: c.id || (Date.now() + Math.floor(Math.random() * 1000)),
+            name: (typeof c.name === 'string' && c.name.trim()) ? c.name.trim().slice(0, 16) : 'Clover',
+            breedId: bId,
+            ageDays: typeof c.ageDays === 'number' ? c.ageDays : 0,
+            bornDay: typeof c.bornDay === 'number' ? c.bornDay : 1
+          };
+        });
+      }
+      if (Array.isArray(parsed.reserveCattle)) {
+        base.reserveCattle = parsed.reserveCattle.slice(0, 16).map(function (r) {
+          var bId = r.breedId ? getBreedById(r.breedId).id : 'holstein';
+          return {
+            id: r.id || (Date.now() + Math.floor(Math.random() * 1000)),
+            name: (typeof r.name === 'string' && r.name.trim()) ? r.name.trim().slice(0, 16) : 'Meadow',
+            breedId: bId,
+            ageDays: typeof r.ageDays === 'number' ? r.ageDays : 3,
+            bornDay: typeof r.bornDay === 'number' ? r.bornDay : 1
+          };
+        });
       }
       if (Array.isArray(parsed.manures)) {
         base.manures = parsed.manures.slice(0, 6);
@@ -270,21 +413,35 @@
     try {
       var payload = {
         cowName: this.state.cowName,
+        cowBreed: this.state.cowBreed,
+        bullName: this.state.bullName,
+        bullGateMode: this.state.bullGateMode,
         day: this.state.day,
         isNight: this.state.isNight,
         milkBottles: this.state.milkBottles,
         coins: this.state.coins,
         totalCalvesRaised: this.state.totalCalvesRaised,
         needsMorningMilk: this.state.needsMorningMilk,
+        reservePendingMilk: this.state.reservePendingMilk,
+        reservePendingCoins: this.state.reservePendingCoins,
         upgrades: this.state.upgrades,
         cow: this.state.cow,
         calves: this.state.calves.map(function (c) {
           return {
             id: c.id,
             name: c.name,
-            coatIndex: c.coatIndex,
+            breedId: c.breedId,
             ageDays: c.ageDays,
             bornDay: c.bornDay
+          };
+        }),
+        reserveCattle: this.state.reserveCattle.map(function (r) {
+          return {
+            id: r.id,
+            name: r.name,
+            breedId: r.breedId,
+            ageDays: r.ageDays,
+            bornDay: r.bornDay
           };
         }),
         manures: this.state.manures,
@@ -310,6 +467,7 @@
   Game.prototype._initCalfVisuals = function () {
     for (var i = 0; i < this.state.calves.length; i++) {
       var c = this.state.calves[i];
+      if (!c.breedId) c.breedId = 'holstein';
       if (typeof c.x !== 'number') {
         c.x = 0.25 + (i * 0.16) % 0.55;
         c.y = 0.72 + (i % 2) * 0.08;
@@ -319,6 +477,24 @@
         c.walkTimer = 1 + Math.random() * 3;
         c.hopPhase = Math.random() * 6;
         c.mooTimer = 0;
+      }
+    }
+  };
+
+  Game.prototype._initReserveVisuals = function () {
+    for (var i = 0; i < this.state.reserveCattle.length; i++) {
+      var r = this.state.reserveCattle[i];
+      if (!r.breedId) r.breedId = 'holstein';
+      if (typeof r.x !== 'number') {
+        r.x = 0.18 + ((i * 0.19) % 0.66);
+        r.y = 0.64 + ((i * 0.07) % 0.20);
+        r.targetX = r.x;
+        r.targetY = r.y;
+        r.facing = i % 2 === 0 ? 1 : -1;
+        r.walkTimer = 2 + Math.random() * 4;
+        r.tailPhase = Math.random() * 6;
+        r.mooTimer = 0;
+        r.mooText = '';
       }
     }
   };
@@ -368,7 +544,24 @@
     this.elActWater.addEventListener('click', function () { self.waterCow(); });
     this.elActPet.addEventListener('click', function () { self.brushCow(); });
     this.elActClean.addEventListener('click', function () { self.cleanPasture(); });
-    this.elActBull.addEventListener('click', function () { self.inviteBull(true); });
+    this.elActBull.addEventListener('click', function () {
+      if (self.bull.active && self.bull.phase !== 'leaving') {
+        self.sendBullHome();
+      } else {
+        self.inviteBull(true);
+      }
+    });
+
+    // Pasture Switcher (Home / Reserve)
+    var pastureTabs = document.querySelectorAll('.pasture-tab');
+    for (var pt = 0; pt < pastureTabs.length; pt++) {
+      pastureTabs[pt].addEventListener('click', function () {
+        self.setActivePasture(this.getAttribute('data-pasture'));
+      });
+    }
+    document.getElementById('collect-reserve-btn').addEventListener('click', function () {
+      self.collectReserveHarvest();
+    });
 
     // Wakeup Banner
     document.getElementById('wakeup-milk-btn').addEventListener('click', function () {
@@ -554,6 +747,37 @@
       }
     });
 
+    // Rename Bull & Pasture Gate Controls
+    document.getElementById('save-bull-name-btn').addEventListener('click', function () {
+      var input = document.getElementById('bull-name-input');
+      var cleaned = input.value.trim().slice(0, 16);
+      if (cleaned) {
+        self.state.bullName = cleaned;
+        self.saveState();
+        self.syncUI();
+        self.renderHerdModal();
+        self.toast('Bull renamed to ' + cleaned + '!');
+      }
+    });
+
+    var gateBtns = document.querySelectorAll('.gate-seg-btn');
+    for (var gb = 0; gb < gateBtns.length; gb++) {
+      gateBtns[gb].addEventListener('click', function () {
+        self.setBullGateMode(this.getAttribute('data-gate-mode'));
+      });
+    }
+
+    document.getElementById('modal-call-bull-btn').addEventListener('click', function () {
+      self.setActivePasture('home');
+      self.inviteBull(true);
+      self.renderHerdModal();
+    });
+
+    document.getElementById('modal-send-bull-btn').addEventListener('click', function () {
+      self.sendBullHome();
+      self.renderHerdModal();
+    });
+
     // Shop Actions
     document.getElementById('sell-milk-btn').addEventListener('click', function () {
       self.sellAllMilk();
@@ -580,6 +804,8 @@
         self._localSessionUrl = '';
         self._applyMooSoundToAudio();
         self.syncMooBarUI();
+        self.activePasture = 'home';
+        self.syncPastureUI();
         self.bull.active = false;
         self.stopMilking();
         self.hideWakeupBanner();
@@ -1193,6 +1419,32 @@
   /* ---------------- CORE GAMEPLAY ACTIONS ---------------- */
 
   Game.prototype.commandMoo = function () {
+    // If viewing the Sunny Meadow Reserve, trigger a Reserve Herd Moo Chorus!
+    if (this.activePasture === 'reserve') {
+      if (this.state.reserveCattle.length === 0) {
+        this.audio.playMoo('normal');
+        this.toast('No grown cattle in the Reserve yet — switch to Home or move calves here!');
+        return;
+      }
+      var selfRes = this;
+      var chorusCount = Math.min(3, this.state.reserveCattle.length);
+      var shuffled = this.state.reserveCattle.slice().sort(function () { return Math.random() - 0.5; });
+      for (var rc = 0; rc < chorusCount; rc++) {
+        (function (animal, delay) {
+          setTimeout(function () {
+            selfRes.audio.playMoo(selfRes.state.isNight ? 'normal' : (delay === 0 ? 'normal' : 'morning'));
+            animal.mooTimer = 1.8;
+            animal.mooText = selfRes.state.isNight ? 'mmmoo... zzz' : 'Moooo! 🌄';
+            selfRes.spawnParticles(animal.x, animal.y - 0.12, selfRes.state.isNight ? 'zzz' : 'wave', 1);
+          }, delay);
+        })(shuffled[rc], rc * 340);
+      }
+      this.toast(this.state.isNight
+        ? 'The Reserve herd murmurs softly in their sleep.'
+        : '🌄 The Sunny Meadow Reserve herd moos in chorus!');
+      return;
+    }
+
     var name = this.state.cowName;
     if (this.state.isNight) {
       this.audio.playMoo('normal');
@@ -1271,6 +1523,17 @@
 
       for (var c = 0; c < this.state.calves.length; c++) {
         this.state.calves[c].ageDays = (this.state.calves[c].ageDays || 0) + 1;
+      }
+
+      // Age Reserve cattle & generate passive morning Reserve harvest!
+      if (this.state.reserveCattle.length > 0) {
+        for (var rc = 0; rc < this.state.reserveCattle.length; rc++) {
+          this.state.reserveCattle[rc].ageDays = (this.state.reserveCattle[rc].ageDays || 3) + 1;
+        }
+        var gainMilk = this.state.reserveCattle.length;
+        var gainCoins = this.state.reserveCattle.length * 5;
+        this.state.reservePendingMilk += gainMilk;
+        this.state.reservePendingCoins += gainCoins;
       }
 
       if (this.state.cow.pregnant) {
@@ -1412,8 +1675,9 @@
       this.toast(this.state.cowName + ' is sleeping! Wait until morning to feed her.');
       return;
     }
-    this.state.cow.hunger = clamp(this.state.cow.hunger + 28, 0, 100);
-    this.state.cow.happiness = clamp(this.state.cow.happiness + 5, 0, 100);
+    var breed = getBreedById(this.state.cowBreed);
+    this.state.cow.hunger = clamp(this.state.cow.hunger + Math.round(28 * breed.careBoost), 0, 100);
+    this.state.cow.happiness = clamp(this.state.cow.happiness + Math.round(5 * breed.happyBoost), 0, 100);
     this.cowVis.targetX = 0.24;
     this.cowVis.targetY = 0.67;
     this.cowVis.chewTimer = 2.4;
@@ -1429,8 +1693,9 @@
       this.toast(this.state.cowName + ' is sleeping! Refill water in the morning.');
       return;
     }
-    this.state.cow.thirst = clamp(this.state.cow.thirst + 32, 0, 100);
-    this.state.cow.happiness = clamp(this.state.cow.happiness + 4, 0, 100);
+    var breed = getBreedById(this.state.cowBreed);
+    this.state.cow.thirst = clamp(this.state.cow.thirst + Math.round(32 * breed.careBoost), 0, 100);
+    this.state.cow.happiness = clamp(this.state.cow.happiness + Math.round(4 * breed.happyBoost), 0, 100);
     this.cowVis.targetX = 0.75;
     this.cowVis.targetY = 0.69;
     this.cowVis.drinkTimer = 2.2;
@@ -1447,8 +1712,9 @@
       this.toast('You gently pat ' + this.state.cowName + ' while she dreams.');
       return;
     }
-    this.state.cow.happiness = clamp(this.state.cow.happiness + 18, 0, 100);
-    this.state.cow.cleanliness = clamp(this.state.cow.cleanliness + 10, 0, 100);
+    var breed = getBreedById(this.state.cowBreed);
+    this.state.cow.happiness = clamp(this.state.cow.happiness + Math.round(18 * breed.happyBoost), 0, 100);
+    this.state.cow.cleanliness = clamp(this.state.cow.cleanliness + Math.round(10 * breed.careBoost), 0, 100);
     this.audio.playHappyChime();
     this.spawnParticles(this.cowVis.x, this.cowVis.y - 0.1, 'heart', 6);
     this.toast('🪥 ' + this.state.cowName + ' loves being brushed!');
@@ -1472,26 +1738,66 @@
     this.syncUI();
   };
 
+  Game.prototype.setCowBreed = function (breedId) {
+    var breed = getBreedById(breedId);
+    this.state.cowBreed = breed.id;
+    this.saveState();
+    this.syncUI();
+    this.renderHerdModal();
+    this.renderShopModal();
+    this.toast('🐄 ' + this.state.cowName + ' is now a ' + breed.name + '!');
+  };
+
+  Game.prototype.setBullGateMode = function (mode) {
+    if (mode !== 'manual' && mode !== 'occasional' && mode !== 'frequent') return;
+    this.state.bullGateMode = mode;
+    if (mode === 'frequent') {
+      this.state.cow.bullCooldown = Math.min(this.state.cow.bullCooldown, 6);
+    }
+    this.saveState();
+    this.renderHerdModal();
+    var labels = {
+      manual: 'Gate Closed: ' + this.state.bullName + ' only visits when you call him.',
+      occasional: 'Gate Balanced: ' + this.state.bullName + ' visits occasionally during the day.',
+      frequent: 'Gate Open: ' + this.state.bullName + ' will visit frequently!'
+    };
+    this.toast('🚪 ' + labels[mode]);
+  };
+
+  Game.prototype.sendBullHome = function () {
+    if (!this.bull.active) {
+      this.toast(this.state.bullName + ' is not currently in the pasture.');
+      return;
+    }
+    this.bull.phase = 'leaving';
+    this.bull.facing = 1;
+    this.audio.playMoo('bull');
+    this.toast('🚪 ' + this.state.bullName + ' is heading back through the pasture gate.');
+    this.syncUI();
+  };
+
   Game.prototype.inviteBull = function (manual) {
+    var bullName = this.state.bullName || 'Barnaby';
     if (this.state.isNight) {
-      if (manual) this.toast('Barnaby the Bull sleeps at night too! Try during the day.');
+      if (manual) this.toast(bullName + ' the Bull sleeps at night too! Try during the day.');
       return;
     }
     if (this.bull.active) {
-      if (manual) this.toast('Barnaby the Bull is already visiting the pasture!');
+      if (manual) this.toast(bullName + ' the Bull is already visiting the pasture!');
       return;
     }
     if (this.state.cow.pregnant) {
       if (manual) this.toast(this.state.cowName + ' is already expecting a calf!');
       return;
     }
-    if (this.state.cow.hunger < 40 || this.state.cow.thirst < 40 || this.state.cow.happiness < 40) {
+    var minStat = manual ? 30 : 45;
+    if (this.state.cow.hunger < minStat || this.state.cow.thirst < minStat || this.state.cow.happiness < minStat) {
       if (manual) this.toast('Feed, water, and brush ' + this.state.cowName + ' first so she feels ready for a visit!');
       return;
     }
-    if (manual && this.state.cow.bullCooldown > 0) {
-      this.toast('Barnaby is grazing across the hill. He can visit in ' + Math.ceil(this.state.cow.bullCooldown) + 's.');
-      return;
+
+    if (manual && this.activePasture !== 'home') {
+      this.setActivePasture('home');
     }
 
     this.bull.active = true;
@@ -1503,19 +1809,167 @@
     this.bull.mooTimer = 2.0;
 
     this.audio.playMoo('bull');
-    this.toast('🐂 Barnaby the Bull is strolling over to visit ' + this.state.cowName + '!');
+    this.toast('🐂 ' + bullName + ' the Bull is strolling over to visit ' + this.state.cowName + '!');
     this.syncUI();
+  };
+
+  Game.prototype.setActivePasture = function (pasture) {
+    var target = pasture === 'reserve' ? 'reserve' : 'home';
+    if (target === 'reserve') {
+      this.stopMilking();
+    }
+    this.activePasture = target;
+    this.syncPastureUI();
+  };
+
+  Game.prototype.syncPastureUI = function () {
+    var homeTab = document.getElementById('pasture-tab-home');
+    var resTab = document.getElementById('pasture-tab-reserve');
+    var resOverlay = document.getElementById('reserve-overlay');
+    var resCount = document.getElementById('reserve-tab-count');
+    var bonusDot = document.getElementById('reserve-bonus-dot');
+    var collectBtn = document.getElementById('collect-reserve-btn');
+    var resSub = document.getElementById('reserve-overlay-sub');
+
+    if (resCount) resCount.textContent = this.state.reserveCattle.length;
+    if (homeTab) {
+      if (this.activePasture === 'home') {
+        homeTab.classList.add('active');
+        homeTab.setAttribute('aria-selected', 'true');
+      } else {
+        homeTab.classList.remove('active');
+        homeTab.setAttribute('aria-selected', 'false');
+      }
+    }
+    if (resTab) {
+      if (this.activePasture === 'reserve') {
+        resTab.classList.add('active');
+        resTab.setAttribute('aria-selected', 'true');
+      } else {
+        resTab.classList.remove('active');
+        resTab.setAttribute('aria-selected', 'false');
+      }
+    }
+
+    var hasHarvest = this.state.reservePendingMilk > 0 || this.state.reservePendingCoins > 0;
+    if (bonusDot) {
+      if (hasHarvest) bonusDot.classList.remove('hidden');
+      else bonusDot.classList.add('hidden');
+    }
+
+    if (resOverlay) {
+      if (this.activePasture === 'reserve') resOverlay.classList.remove('hidden');
+      else resOverlay.classList.add('hidden');
+    }
+
+    if (resSub) {
+      if (this.state.reserveCattle.length === 0) {
+        resSub.textContent = 'No grown cattle yet — move calves here from the Herd menu!';
+      } else {
+        resSub.textContent = this.state.reserveCattle.length + ' grown cattle roaming • Tap to pet & hear them moo!';
+      }
+    }
+
+    if (collectBtn) {
+      if (hasHarvest) {
+        collectBtn.classList.remove('hidden');
+        collectBtn.textContent = '🥛 Collect (+' + this.state.reservePendingMilk + ' 🥛, +' + this.state.reservePendingCoins + ' 🪙)';
+      } else {
+        collectBtn.classList.add('hidden');
+      }
+    }
+  };
+
+  Game.prototype.collectReserveHarvest = function () {
+    var m = this.state.reservePendingMilk;
+    var c = this.state.reservePendingCoins;
+    if (m <= 0 && c <= 0) {
+      this.toast('No Reserve harvest ready yet — your grown herd produces a new harvest each morning!');
+      return;
+    }
+    this.state.milkBottles += m;
+    this.state.coins += c;
+    this.state.reservePendingMilk = 0;
+    this.state.reservePendingCoins = 0;
+    this.audio.playMilkDone();
+    this.spawnParticles(0.50, 0.62, 'sparkle', 10);
+    this.toast('🌄 Collected Reserve Harvest: +' + m + ' Milk & +' + c + ' Coins!');
+    this.saveState();
+    this.syncPastureUI();
+    this.syncUI();
+  };
+
+  Game.prototype.moveCalfToReserve = function (calfId) {
+    var idx = -1;
+    for (var i = 0; i < this.state.calves.length; i++) {
+      if (this.state.calves[i].id === calfId) { idx = i; break; }
+    }
+    if (idx === -1) return;
+    var calf = this.state.calves.splice(idx, 1)[0];
+    var grown = {
+      id: calf.id,
+      name: calf.name,
+      breedId: calf.breedId || 'holstein',
+      ageDays: Math.max(calf.ageDays || 0, 3),
+      bornDay: calf.bornDay || 1,
+      x: 0.22 + Math.random() * 0.56,
+      y: 0.65 + Math.random() * 0.18,
+      targetX: 0.25 + Math.random() * 0.50,
+      targetY: 0.66 + Math.random() * 0.16,
+      facing: Math.random() < 0.5 ? 1 : -1,
+      walkTimer: 2 + Math.random() * 4,
+      tailPhase: Math.random() * 6,
+      mooTimer: 0,
+      mooText: ''
+    };
+    this.state.reserveCattle.push(grown);
+    this.saveState();
+    this.syncPastureUI();
+    this.syncUI();
+    this.renderHerdModal();
+    this.toast('🌄 ' + grown.name + ' moved to the Sunny Meadow Reserve!');
+  };
+
+  Game.prototype.moveReserveToHome = function (animalId) {
+    if (this.state.calves.length >= 4) {
+      this.toast('Home Pasture is full (4/4). Move one calf to the Reserve first!');
+      return;
+    }
+    var idx = -1;
+    for (var i = 0; i < this.state.reserveCattle.length; i++) {
+      if (this.state.reserveCattle[i].id === animalId) { idx = i; break; }
+    }
+    if (idx === -1) return;
+    var animal = this.state.reserveCattle.splice(idx, 1)[0];
+    animal.x = 0.35 + Math.random() * 0.3;
+    animal.y = 0.72;
+    animal.targetX = animal.x;
+    animal.targetY = animal.y;
+    animal.hopPhase = 0;
+    this.state.calves.push(animal);
+    this.saveState();
+    this.syncPastureUI();
+    this.syncUI();
+    this.renderHerdModal();
+    this.toast('🏡 ' + animal.name + ' came back to the Home Pasture!');
   };
 
   Game.prototype.giveBirthToCalf = function () {
     this.state.cow.pregnant = false;
     this.state.cow.pregnancyProgress = 0;
-    this.state.cow.bullCooldown = this.state.upgrades.bell ? 24 : 38;
+    if (this.state.bullGateMode === 'frequent') {
+      this.state.cow.bullCooldown = 10;
+    } else {
+      this.state.cow.bullCooldown = this.state.upgrades.bell ? 24 : 38;
+    }
 
-    // Pick a fresh calf name not already in pasture
+    // Pick a fresh calf name not already in home or reserve pasture
     var used = {};
     for (var i = 0; i < this.state.calves.length; i++) {
       used[this.state.calves[i].name] = true;
+    }
+    for (var r = 0; r < this.state.reserveCattle.length; r++) {
+      used[this.state.reserveCattle[r].name] = true;
     }
     var chosenName = CALF_NAMES[Math.floor(Math.random() * CALF_NAMES.length)];
     for (var n = 0; n < CALF_NAMES.length; n++) {
@@ -1525,17 +1979,37 @@
       }
     }
 
-    // If already 4 calves in the pasture, graduate the oldest grown one happily
+    // If already 4 calves in Home Pasture, graduate the oldest into the visible Sunny Meadow Reserve!
     if (this.state.calves.length >= 4) {
       var graduated = this.state.calves.shift();
-      this.toast('🌿 Grown calf ' + graduated.name + ' moved to the Sunny Meadow Reserve!');
+      this.state.reserveCattle.push({
+        id: graduated.id,
+        name: graduated.name,
+        breedId: graduated.breedId || 'holstein',
+        ageDays: Math.max(graduated.ageDays || 0, 3),
+        bornDay: graduated.bornDay || 1,
+        x: 0.22 + Math.random() * 0.56,
+        y: 0.65 + Math.random() * 0.18,
+        targetX: 0.25 + Math.random() * 0.50,
+        targetY: 0.66 + Math.random() * 0.16,
+        facing: Math.random() < 0.5 ? 1 : -1,
+        walkTimer: 2 + Math.random() * 4,
+        tailPhase: Math.random() * 6,
+        mooTimer: 0,
+        mooText: ''
+      });
+      this.toast('🌄 Grown calf ' + graduated.name + ' graduated to the Sunny Meadow Reserve!');
     }
 
-    var coatIdx = Math.floor(Math.random() * CALF_COATS.length);
+    // 55% chance to inherit mother's breed, 45% chance of another heritage breed
+    var chosenBreed = Math.random() < 0.55
+      ? getBreedById(this.state.cowBreed)
+      : COW_BREEDS[Math.floor(Math.random() * COW_BREEDS.length)];
+
     var newCalf = {
       id: Date.now() + Math.floor(Math.random() * 1000),
       name: chosenName,
-      coatIndex: coatIdx,
+      breedId: chosenBreed.id,
       ageDays: 0,
       bornDay: this.state.day,
       x: clamp(this.cowVis.x + 0.1, 0.18, 0.82),
@@ -1559,9 +2033,10 @@
 
     this.spawnParticles(newCalf.x, newCalf.y - 0.08, 'heart', 10);
     this.spawnParticles(newCalf.x, newCalf.y - 0.06, 'sparkle', 8);
-    this.toast('🎉 A baby ' + CALF_COATS[coatIdx].name + ' calf named ' + chosenName + ' was born!');
+    this.toast('🎉 A baby ' + chosenBreed.name + ' calf named ' + chosenName + ' was born!');
 
     this.saveState();
+    this.syncPastureUI();
     this.syncUI();
   };
 
@@ -1572,7 +2047,8 @@
       this.toast('No milk bottles to sell yet — milk ' + this.state.cowName + ' first!');
       return;
     }
-    var earned = this.state.milkBottles * 8;
+    var pricePerBottle = getBreedById(this.state.cowBreed).milkPrice || 8;
+    var earned = this.state.milkBottles * pricePerBottle;
     var count = this.state.milkBottles;
     this.state.milkBottles = 0;
     this.state.coins += earned;
@@ -1623,10 +2099,13 @@
   };
 
   Game.prototype.renderShopModal = function () {
+    var pricePerBottle = getBreedById(this.state.cowBreed).milkPrice || 8;
     document.getElementById('shop-milk-count').textContent = this.state.milkBottles;
+    var priceEl = document.getElementById('shop-milk-price');
+    if (priceEl) priceEl.textContent = pricePerBottle;
     var sellBtn = document.getElementById('sell-milk-btn');
     sellBtn.textContent = this.state.milkBottles > 0
-      ? 'Sell All (+' + (this.state.milkBottles * 8) + ' 🪙)'
+      ? 'Sell All (+' + (this.state.milkBottles * pricePerBottle) + ' 🪙)'
       : 'No Milk';
     sellBtn.disabled = this.state.milkBottles <= 0;
 
@@ -1648,75 +2127,225 @@
   };
 
   Game.prototype.renderHerdModal = function () {
+    var self = this;
+    var bullName = this.state.bullName || 'Barnaby';
     document.getElementById('cow-name-input').value = this.state.cowName;
+    document.getElementById('bull-name-input').value = bullName;
     document.getElementById('modal-calf-count').textContent = this.state.calves.length;
+    document.getElementById('modal-reserve-count').textContent = this.state.reserveCattle.length;
     document.getElementById('total-calves-note').textContent = 'Total calves raised: ' + this.state.totalCalvesRaised;
 
+    // 1. Mother Cow Breeding Status
     var statusEl = document.getElementById('breeding-status-text');
     if (this.state.cow.pregnant) {
       statusEl.textContent = this.state.cowName + ' is expecting a calf! (' + Math.round(this.state.cow.pregnancyProgress) + '% ready)';
     } else if (this.bull.active) {
-      statusEl.textContent = 'Barnaby the Bull is visiting right now!';
+      statusEl.textContent = bullName + ' the Bull is visiting right now!';
     } else {
-      statusEl.textContent = 'Keep ' + this.state.cowName + ' happy and well-fed during the day so Barnaby the Bull visits!';
+      statusEl.textContent = 'Keep ' + this.state.cowName + ' happy and well-fed during the day for visits from ' + bullName + '!';
     }
 
-    var list = document.getElementById('calf-list');
-    list.innerHTML = '';
-    if (this.state.calves.length === 0) {
-      var p = document.createElement('p');
-      p.className = 'empty-state';
-      p.textContent = 'No calves yet! Keep ' + this.state.cowName + ' well-fed and happy during the day — Barnaby the Bull visits occasionally (or tap "Call Bull").';
-      list.appendChild(p);
-      return;
+    // 2. Breed Selector Grid (6 Breeds)
+    var breedGrid = document.getElementById('breed-grid');
+    if (breedGrid) {
+      breedGrid.innerHTML = '';
+      for (var bi = 0; bi < COW_BREEDS.length; bi++) {
+        (function (breed) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'breed-card' + (self.state.cowBreed === breed.id ? ' active' : '');
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', self.state.cowBreed === breed.id ? 'true' : 'false');
+
+          var swatch = document.createElement('span');
+          swatch.className = 'breed-swatch';
+          swatch.style.background = breedSwatchBackground(breed);
+
+          var txt = document.createElement('span');
+          var title = document.createElement('span');
+          title.className = 'breed-name';
+          title.textContent = breed.name;
+          var perk = document.createElement('span');
+          perk.className = 'breed-perk';
+          perk.textContent = breed.perk;
+          txt.appendChild(title);
+          txt.appendChild(perk);
+
+          btn.appendChild(swatch);
+          btn.appendChild(txt);
+          btn.addEventListener('click', function () {
+            self.setCowBreed(breed.id);
+          });
+          breedGrid.appendChild(btn);
+        })(COW_BREEDS[bi]);
+      }
     }
 
-    var self = this;
-    for (var i = 0; i < this.state.calves.length; i++) {
-      (function (calf) {
-        var coat = CALF_COATS[calf.coatIndex % CALF_COATS.length];
-        var stage = calf.ageDays >= 3 ? 'Young Heifer' : (calf.ageDays >= 1 ? 'Playful Calf' : 'Newborn Calf');
-
-        var card = document.createElement('div');
-        card.className = 'calf-card';
-
-        var left = document.createElement('div');
-        left.className = 'calf-card-left';
-
-        var swatch = document.createElement('div');
-        swatch.className = 'calf-swatch';
-        swatch.style.background = 'radial-gradient(circle at 35% 35%, ' + coat.spot + ' 32%, ' + coat.base + ' 34%)';
-
-        var info = document.createElement('div');
-        var strong = document.createElement('strong');
-        strong.textContent = calf.name + ' (' + coat.name + ')';
-        var sub = document.createElement('p');
-        sub.className = 'muted-note';
-        sub.textContent = stage + ' • Born Day ' + (calf.bornDay || 1);
-        info.appendChild(strong);
-        info.appendChild(sub);
-
-        left.appendChild(swatch);
-        left.appendChild(info);
-
-        var petBtn = document.createElement('button');
-        petBtn.type = 'button';
-        petBtn.className = 'btn-secondary btn-sm';
-        petBtn.textContent = 'Pet ❤️';
-        petBtn.addEventListener('click', function () {
-          self.audio.playMoo('calf');
-          calf.mooTimer = 1.4;
-          self.spawnParticles(calf.x, calf.y - 0.08, 'heart', 5);
-          self.state.cow.happiness = clamp(self.state.cow.happiness + 4, 0, 100);
-          self.toast(calf.name + ' lets out a happy little moo!');
-          self.syncUI();
-        });
-
-        card.appendChild(left);
-        card.appendChild(petBtn);
-        list.appendChild(card);
-      })(this.state.calves[i]);
+    // 3. Bull Gate Mode Controls
+    var gateModes = ['manual', 'occasional', 'frequent'];
+    for (var g = 0; g < gateModes.length; g++) {
+      var gBtn = document.getElementById('gate-mode-' + gateModes[g]);
+      if (gBtn) {
+        if (this.state.bullGateMode === gateModes[g]) gBtn.classList.add('active');
+        else gBtn.classList.remove('active');
+      }
     }
+    var gateHint = document.getElementById('gate-mode-hint');
+    if (gateHint) {
+      if (this.state.bullGateMode === 'manual') {
+        gateHint.textContent = 'Gate closed — ' + bullName + ' only comes when you press Call Bull.';
+      } else if (this.state.bullGateMode === 'frequent') {
+        gateHint.textContent = 'Gate wide open — ' + bullName + ' visits frequently during the day.';
+      } else {
+        gateHint.textContent = 'Balanced — occasional daytime visits plus Call Bull anytime.';
+      }
+    }
+    var callBtn = document.getElementById('modal-call-bull-btn');
+    var sendBtn = document.getElementById('modal-send-bull-btn');
+    if (callBtn && sendBtn) {
+      if (this.bull.active && this.bull.phase !== 'leaving') {
+        callBtn.classList.add('hidden');
+        sendBtn.classList.remove('hidden');
+        sendBtn.textContent = '🚪 Send ' + bullName + ' Home';
+      } else {
+        callBtn.classList.remove('hidden');
+        callBtn.textContent = '🐂 Call ' + bullName;
+        sendBtn.classList.add('hidden');
+      }
+    }
+
+    // Helper to build a herd card with inline rename, pet, and move buttons
+    var renderAnimalList = function (containerEl, animals, isReserve) {
+      containerEl.innerHTML = '';
+      if (animals.length === 0) {
+        var p = document.createElement('p');
+        p.className = 'empty-state';
+        p.textContent = isReserve
+          ? 'No grown cattle in the Sunny Meadow Reserve yet. Move calves here or raise more than 4 calves!'
+          : ('No calves yet! Keep ' + self.state.cowName + ' well-fed and happy during the day — ' + bullName + ' visits or tap "Call Bull".');
+        containerEl.appendChild(p);
+        return;
+      }
+
+      for (var i = 0; i < animals.length; i++) {
+        (function (animal) {
+          var breed = getBreedById(animal.breedId);
+          var stage = isReserve
+            ? 'Grown Reserve Cattle'
+            : (animal.ageDays >= 3 ? 'Young Heifer' : (animal.ageDays >= 1 ? 'Playful Calf' : 'Newborn Calf'));
+
+          var card = document.createElement('div');
+          card.className = 'calf-card';
+
+          var topRow = document.createElement('div');
+          topRow.className = 'calf-card-top';
+
+          var left = document.createElement('div');
+          left.className = 'calf-card-left';
+
+          var swatch = document.createElement('div');
+          swatch.className = 'calf-swatch';
+          swatch.style.background = breedSwatchBackground(breed);
+
+          var info = document.createElement('div');
+          var strong = document.createElement('strong');
+          strong.textContent = animal.name + ' (' + breed.name + ')';
+          var sub = document.createElement('p');
+          sub.className = 'muted-note';
+          sub.textContent = stage + ' • Born Day ' + (animal.bornDay || 1);
+          info.appendChild(strong);
+          info.appendChild(sub);
+
+          left.appendChild(swatch);
+          left.appendChild(info);
+
+          var actions = document.createElement('div');
+          actions.className = 'calf-card-actions';
+
+          var petBtn = document.createElement('button');
+          petBtn.type = 'button';
+          petBtn.className = 'btn-secondary btn-sm';
+          petBtn.textContent = 'Pet ❤️';
+          petBtn.addEventListener('click', function () {
+            self.audio.playMoo(isReserve ? 'normal' : 'calf');
+            animal.mooTimer = 1.5;
+            animal.mooText = isReserve ? 'Mooo! ❤️' : 'moo! 💕';
+            self.spawnParticles(animal.x || 0.5, (animal.y || 0.7) - 0.08, 'heart', 5);
+            self.state.cow.happiness = clamp(self.state.cow.happiness + 4, 0, 100);
+            self.toast(animal.name + ' lets out a happy moo!');
+            self.syncUI();
+          });
+
+          var renameToggleBtn = document.createElement('button');
+          renameToggleBtn.type = 'button';
+          renameToggleBtn.className = 'btn-secondary btn-sm';
+          renameToggleBtn.textContent = '✏️';
+          renameToggleBtn.title = 'Rename ' + animal.name;
+
+          var moveBtn = document.createElement('button');
+          moveBtn.type = 'button';
+          moveBtn.className = 'btn-secondary btn-sm';
+          moveBtn.textContent = isReserve ? '🏡 Home' : '🌄 Reserve';
+          moveBtn.title = isReserve ? 'Bring back to Home Pasture' : 'Move to Sunny Meadow Reserve';
+          moveBtn.addEventListener('click', function () {
+            if (isReserve) self.moveReserveToHome(animal.id);
+            else self.moveCalfToReserve(animal.id);
+          });
+
+          actions.appendChild(petBtn);
+          actions.appendChild(renameToggleBtn);
+          actions.appendChild(moveBtn);
+
+          topRow.appendChild(left);
+          topRow.appendChild(actions);
+
+          // Inline Rename Row (toggled by pencil button)
+          var renameRow = document.createElement('div');
+          renameRow.className = 'calf-rename-row hidden';
+          var nameInput = document.createElement('input');
+          nameInput.type = 'text';
+          nameInput.maxLength = 16;
+          nameInput.value = animal.name;
+          nameInput.className = 'name-input';
+          nameInput.setAttribute('aria-label', 'New name for ' + animal.name);
+          var saveRenameBtn = document.createElement('button');
+          saveRenameBtn.type = 'button';
+          saveRenameBtn.className = 'btn-primary btn-sm';
+          saveRenameBtn.textContent = 'Save';
+
+          var commitRename = function () {
+            var nextName = nameInput.value.trim().slice(0, 16);
+            if (nextName) {
+              animal.name = nextName;
+              self.saveState();
+              self.renderHerdModal();
+              self.toast('Renamed to ' + nextName + '!');
+            }
+          };
+          saveRenameBtn.addEventListener('click', commitRename);
+          nameInput.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter') commitRename();
+          });
+          renameToggleBtn.addEventListener('click', function () {
+            renameRow.classList.toggle('hidden');
+            if (!renameRow.classList.contains('hidden')) {
+              nameInput.focus();
+              nameInput.select();
+            }
+          });
+
+          renameRow.appendChild(nameInput);
+          renameRow.appendChild(saveRenameBtn);
+
+          card.appendChild(topRow);
+          card.appendChild(renameRow);
+          containerEl.appendChild(card);
+        })(animals[i]);
+      }
+    };
+
+    renderAnimalList(document.getElementById('calf-list'), this.state.calves, false);
+    renderAnimalList(document.getElementById('reserve-list'), this.state.reserveCattle, true);
   };
 
   /* ---------------- CANVAS TAP INTERACTION ---------------- */
@@ -1725,6 +2354,29 @@
     var rect = this.canvas.getBoundingClientRect();
     var xNorm = (e.clientX - rect.left) / rect.width;
     var yNorm = (e.clientY - rect.top) / rect.height;
+
+    // Reserve Pasture tap interaction: pet grown cattle directly!
+    if (this.activePasture === 'reserve') {
+      for (var r = this.state.reserveCattle.length - 1; r >= 0; r--) {
+        var animal = this.state.reserveCattle[r];
+        var dxR = xNorm - animal.x;
+        var dyR = yNorm - animal.y;
+        if (dxR * dxR + dyR * dyR < 0.012) {
+          if (this.state.isNight) {
+            this.spawnParticles(animal.x, animal.y - 0.08, 'heart', 2);
+            this.toast(animal.name + ' is sleeping peacefully in the Reserve... Zzz');
+          } else {
+            this.audio.playMoo('normal');
+            animal.mooTimer = 1.6;
+            animal.mooText = 'Mooo! ❤️';
+            this.spawnParticles(animal.x, animal.y - 0.10, 'heart', 5);
+            this.toast('❤️ ' + animal.name + ' is happy to see you!');
+          }
+          return;
+        }
+      }
+      return;
+    }
 
     // 1. Check if tapped on a manure pile to clean it directly
     for (var m = this.state.manures.length - 1; m >= 0; m--) {
@@ -1841,10 +2493,11 @@
       this.cowVis.x = lerp(this.cowVis.x, 0.30, Math.min(1, dt * 1.8));
       this.cowVis.y = lerp(this.cowVis.y, 0.69, Math.min(1, dt * 1.8));
     } else {
-      // DAYTIME SIMULATION
-      var hungerDrain = 0.55;
-      var thirstDrain = this.state.upgrades.waterer ? 0.34 : 0.62;
-      var energyDrain = 0.36;
+      // DAYTIME SIMULATION (with subtle breed perks)
+      var breed = getBreedById(this.state.cowBreed);
+      var hungerDrain = 0.55 * (breed.id === 'highland' ? 0.72 : 1.0);
+      var thirstDrain = (this.state.upgrades.waterer ? 0.34 : 0.62) * (breed.id === 'highland' ? 0.85 : 1.0);
+      var energyDrain = 0.36 * breed.energyDrain;
 
       cow.hunger = clamp(cow.hunger - dt * hungerDrain, 0, 100);
       cow.thirst = clamp(cow.thirst - dt * thirstDrain, 0, 100);
@@ -1857,18 +2510,18 @@
         cow.cleanliness = clamp(cow.cleanliness - dt * 0.08, 0, 100);
       }
 
-      // Milk production scales with care!
+      // Milk production scales with care & breed!
       var careFactor = (cow.hunger > 30 && cow.thirst > 30) ? 1.0 : 0.25;
       var cloverBoost = this.state.upgrades.clover ? 1.35 : 1.0;
-      cow.milk = clamp(cow.milk + dt * 0.92 * careFactor * cloverBoost, 0, 100);
+      cow.milk = clamp(cow.milk + dt * 0.92 * careFactor * cloverBoost * breed.milkRate, 0, 100);
 
       // Happiness responds to needs
       var happyDelta = 0;
-      if (cow.hunger < 25 || cow.thirst < 25) happyDelta -= 0.7;
-      if (cow.cleanliness < 35) happyDelta -= 0.5;
+      if (cow.hunger < 25 || cow.thirst < 25) happyDelta -= 0.7 / breed.happyBoost;
+      if (cow.cleanliness < 35) happyDelta -= 0.5 / breed.happyBoost;
       if (cow.milk > 92) happyDelta -= 0.45; // Uncomfortable if udder stays very full!
       if (this.state.upgrades.bell) happyDelta += 0.22;
-      if (happyDelta === 0 && cow.hunger > 55 && cow.thirst > 55) happyDelta += 0.12;
+      if (happyDelta === 0 && cow.hunger > 55 && cow.thirst > 55) happyDelta += 0.12 * breed.happyBoost;
       cow.happiness = clamp(cow.happiness + dt * happyDelta, 0, 100);
 
       // Occasional manure appearance
@@ -1902,12 +2555,13 @@
         this.spawnParticles(this.cowVis.x + this.cowVis.facing * 0.08, this.cowVis.y - 0.14, 'wave', 1);
       }
 
-      // Natural Bull Visit Timer
+      // Natural Bull Visit Timer (respects Pasture Gate mode!)
       if (!cow.pregnant && !this.bull.active) {
         if (cow.bullCooldown > 0) {
           cow.bullCooldown = Math.max(0, cow.bullCooldown - dt);
-        } else if (cow.hunger > 48 && cow.thirst > 48 && cow.happiness > 50) {
-          var chancePerSec = this.state.upgrades.bell ? 0.035 : 0.018;
+        } else if (this.state.bullGateMode !== 'manual' && cow.hunger > 45 && cow.thirst > 45 && cow.happiness > 45) {
+          var baseChance = this.state.bullGateMode === 'frequent' ? 0.065 : 0.018;
+          var chancePerSec = this.state.upgrades.bell ? (baseChance * 1.6) : baseChance;
           if (Math.random() < dt * chancePerSec) {
             this.inviteBull(false);
           }
@@ -2018,6 +2672,39 @@
       }
     }
 
+    // Update Reserve Pasture Grown Cattle
+    for (var rc = 0; rc < this.state.reserveCattle.length; rc++) {
+      var resCow = this.state.reserveCattle[rc];
+      resCow.tailPhase = (resCow.tailPhase || 0) + dt * (this.state.isNight ? 0.6 : 2.8);
+      if (resCow.mooTimer > 0) resCow.mooTimer = Math.max(0, resCow.mooTimer - dt);
+
+      if (this.state.isNight) {
+        var rBedX = 0.22 + ((rc * 0.14) % 0.60);
+        var rBedY = 0.69 + (rc % 2) * 0.08;
+        resCow.x = lerp(resCow.x, rBedX, Math.min(1, dt * 1.5));
+        resCow.y = lerp(resCow.y, rBedY, Math.min(1, dt * 1.5));
+        if (this.activePasture === 'reserve' && Math.random() < dt * 0.35) {
+          this.spawnParticles(resCow.x + 0.04, resCow.y - 0.09, 'zzz', 1);
+        }
+      } else {
+        resCow.walkTimer = (resCow.walkTimer || 2) - dt;
+        if (resCow.walkTimer <= 0) {
+          resCow.targetX = 0.14 + Math.random() * 0.72;
+          resCow.targetY = 0.62 + Math.random() * 0.22;
+          resCow.walkTimer = 3.5 + Math.random() * 5.0;
+        }
+        var dxr = resCow.targetX - resCow.x;
+        var dyr = resCow.targetY - resCow.y;
+        var distr = Math.sqrt(dxr * dxr + dyr * dyr);
+        if (distr > 0.006) {
+          var rSpeed = 0.075;
+          resCow.x += (dxr / distr) * Math.min(distr, rSpeed * dt);
+          resCow.y += (dyr / distr) * Math.min(distr, rSpeed * dt);
+          resCow.facing = dxr >= 0 ? 1 : -1;
+        }
+      }
+    }
+
     if (this.uiSyncTimer >= 0.35) {
       this.uiSyncTimer = 0;
       this.syncUI();
@@ -2033,11 +2720,13 @@
 
   Game.prototype.syncUI = function () {
     var cow = this.state.cow;
+    var totalActiveHerd = this.state.calves.length + this.state.reserveCattle.length;
     document.getElementById('day-label').textContent = 'Day ' + this.state.day;
     document.getElementById('milk-count').textContent = this.state.milkBottles;
     document.getElementById('coin-count').textContent = this.state.coins;
-    document.getElementById('herd-count').textContent = this.state.calves.length;
-    document.getElementById('calf-badge').textContent = this.state.calves.length;
+    document.getElementById('herd-count').textContent = totalActiveHerd;
+    document.getElementById('calf-badge').textContent = totalActiveHerd;
+    this.syncPastureUI();
 
     var stats = [
       { key: 'hunger', lowAlert: 30 },
@@ -2094,14 +2783,28 @@
       this.elActMilk.classList.remove('pulse-ready');
     }
 
+    // Dynamic Bull Action Button (Call Bull vs Send Home)
+    if (this.elActBull) {
+      var bullIcon = this.elActBull.querySelector('.act-icon');
+      var bullLabel = this.elActBull.querySelector('.act-label');
+      if (this.bull.active && this.bull.phase !== 'leaving') {
+        if (bullIcon) bullIcon.textContent = '🚪';
+        if (bullLabel) bullLabel.textContent = 'Send Home';
+      } else {
+        if (bullIcon) bullIcon.textContent = '🐂';
+        if (bullLabel) bullLabel.textContent = 'Call Bull';
+      }
+    }
+
     // Event Chip (Bull Visit / Pregnancy)
     var chip = document.getElementById('event-chip');
     var chipIcon = document.getElementById('event-chip-icon');
     var chipText = document.getElementById('event-chip-text');
+    var bullName = this.state.bullName || 'Barnaby';
     if (this.bull.active) {
       chip.classList.remove('hidden');
       chipIcon.textContent = '🐂';
-      chipText.textContent = 'Barnaby the Bull is visiting!';
+      chipText.textContent = bullName + ' the Bull is visiting!';
     } else if (cow.pregnant) {
       chip.classList.remove('hidden');
       chipIcon.textContent = '💕';
@@ -2181,77 +2884,82 @@
       this._drawCloud(ctx, c.x * w, c.y * h, 26 * c.scale, nb);
     }
 
-    // 5. Rolling Back Hills
-    ctx.fillStyle = lerpColor('#7fc265', '#1d3629', nb);
-    ctx.beginPath();
-    ctx.moveTo(0, h * 0.56);
-    ctx.quadraticCurveTo(w * 0.25, h * 0.43, w * 0.52, h * 0.54);
-    ctx.quadraticCurveTo(w * 0.78, h * 0.45, w, h * 0.55);
-    ctx.lineTo(w, h);
-    ctx.lineTo(0, h);
-    ctx.closePath();
-    ctx.fill();
-
-    // 6. Main Meadow Ground
-    var grassGrad = ctx.createLinearGradient(0, h * 0.54, 0, h);
-    grassGrad.addColorStop(0, lerpColor(this.state.upgrades.clover ? '#68b853' : '#74ba57', '#1a3022', nb));
-    grassGrad.addColorStop(1, lerpColor('#4f943c', '#122218', nb));
-    ctx.fillStyle = grassGrad;
-    ctx.fillRect(0, h * 0.54, w, h * 0.46);
-
-    // 7. Cozy Red Barn (left background)
-    this._drawBarn(ctx, w * 0.14, h * 0.55, Math.min(w, h) * 0.28, nb);
-
-    // 8. Wooden Pasture Fence
-    this._drawFence(ctx, w, h * 0.56, nb);
-
-    // 9. Cozy Straw Sleeping Bed near Barn
-    this._drawStrawBed(ctx, w * 0.30, h * 0.72, Math.min(w, h) * 0.16, nb);
-
-    // 10. Wildflowers & Clover
-    for (var fl = 0; fl < this.flowers.length; fl++) {
-      var fw = this.flowers[fl];
-      ctx.fillStyle = nb > 0.5 ? 'rgba(200,210,190,0.35)' : fw.color;
-      ctx.beginPath();
-      ctx.arc(fw.x * w, fw.y * h, fw.size, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // 11. Hay Rack (left) & Water Trough (right)
-    this._drawHayRack(ctx, w * 0.14, h * 0.71, nb);
-    this._drawWaterTrough(ctx, w * 0.85, h * 0.73, nb);
-
-    // 12. Manure Piles (if any)
-    for (var m = 0; m < this.state.manures.length; m++) {
-      this._drawManure(ctx, this.state.manures[m].x * w, this.state.manures[m].y * h, nb);
-    }
-
-    // 13. Sort Entities by Y-depth so closer animals draw in front
-    var entities = [];
-    entities.push({ kind: 'cow', y: this.cowVis.y });
-    if (this.bull.active) {
-      entities.push({ kind: 'bull', y: this.bull.y });
-    }
-    for (var ci = 0; ci < this.state.calves.length; ci++) {
-      entities.push({ kind: 'calf', y: this.state.calves[ci].y, ref: this.state.calves[ci] });
-    }
-    entities.sort(function (a, b) { return a.y - b.y; });
-
     var unit = clamp(Math.min(w * 0.11, h * 0.18), 36, 68);
-    for (var e = 0; e < entities.length; e++) {
-      var ent = entities[e];
-      if (ent.kind === 'cow') {
-        this._drawMotherCow(ctx, this.cowVis.x * w, this.cowVis.y * h, unit, nb);
-      } else if (ent.kind === 'bull') {
-        this._drawBull(ctx, this.bull.x * w, this.bull.y * h, unit * 1.12, nb);
-      } else if (ent.kind === 'calf') {
-        this._drawCalf(ctx, ent.ref, unit * 0.62, nb);
-      }
-    }
 
-    // 14. Milk Bucket when milking
-    if (this.milking.active) {
-      this._drawMilkBucket(ctx, this.cowVis.x * w, this.cowVis.y * h + unit * 0.62, unit * 0.45);
+    if (this.activePasture === 'reserve') {
+      this._renderReservePasture(ctx, w, h, unit, nb);
+    } else {
+      // 5. Rolling Back Hills (Home Pasture)
+      ctx.fillStyle = lerpColor('#7fc265', '#1d3629', nb);
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.56);
+      ctx.quadraticCurveTo(w * 0.25, h * 0.43, w * 0.52, h * 0.54);
+      ctx.quadraticCurveTo(w * 0.78, h * 0.45, w, h * 0.55);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // 6. Main Meadow Ground
+      var grassGrad = ctx.createLinearGradient(0, h * 0.54, 0, h);
+      grassGrad.addColorStop(0, lerpColor(this.state.upgrades.clover ? '#68b853' : '#74ba57', '#1a3022', nb));
+      grassGrad.addColorStop(1, lerpColor('#4f943c', '#122218', nb));
+      ctx.fillStyle = grassGrad;
+      ctx.fillRect(0, h * 0.54, w, h * 0.46);
+
+      // 7. Cozy Red Barn (left background)
+      this._drawBarn(ctx, w * 0.14, h * 0.55, Math.min(w, h) * 0.28, nb);
+
+      // 8. Wooden Pasture Fence
+      this._drawFence(ctx, w, h * 0.56, nb);
+
+      // 9. Cozy Straw Sleeping Bed near Barn
+      this._drawStrawBed(ctx, w * 0.30, h * 0.72, Math.min(w, h) * 0.16, nb);
+
+      // 10. Wildflowers & Clover
+      for (var fl = 0; fl < this.flowers.length; fl++) {
+        var fw = this.flowers[fl];
+        ctx.fillStyle = nb > 0.5 ? 'rgba(200,210,190,0.35)' : fw.color;
+        ctx.beginPath();
+        ctx.arc(fw.x * w, fw.y * h, fw.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 11. Hay Rack (left) & Water Trough (right)
+      this._drawHayRack(ctx, w * 0.14, h * 0.71, nb);
+      this._drawWaterTrough(ctx, w * 0.85, h * 0.73, nb);
+
+      // 12. Manure Piles (if any)
+      for (var m = 0; m < this.state.manures.length; m++) {
+        this._drawManure(ctx, this.state.manures[m].x * w, this.state.manures[m].y * h, nb);
+      }
+
+      // 13. Sort Entities by Y-depth so closer animals draw in front
+      var entities = [];
+      entities.push({ kind: 'cow', y: this.cowVis.y });
+      if (this.bull.active) {
+        entities.push({ kind: 'bull', y: this.bull.y });
+      }
+      for (var ci = 0; ci < this.state.calves.length; ci++) {
+        entities.push({ kind: 'calf', y: this.state.calves[ci].y, ref: this.state.calves[ci] });
+      }
+      entities.sort(function (a, b) { return a.y - b.y; });
+
+      for (var e = 0; e < entities.length; e++) {
+        var ent = entities[e];
+        if (ent.kind === 'cow') {
+          this._drawMotherCow(ctx, this.cowVis.x * w, this.cowVis.y * h, unit, nb);
+        } else if (ent.kind === 'bull') {
+          this._drawBull(ctx, this.bull.x * w, this.bull.y * h, unit * 1.12, nb);
+        } else if (ent.kind === 'calf') {
+          this._drawCalf(ctx, ent.ref, unit * 0.62, nb);
+        }
+      }
+
+      // 14. Milk Bucket when milking
+      if (this.milking.active) {
+        this._drawMilkBucket(ctx, this.cowVis.x * w, this.cowVis.y * h + unit * 0.62, unit * 0.45);
+      }
     }
 
     // 15. Night Fireflies
@@ -2416,11 +3124,182 @@
     ctx.fill();
   };
 
+  Game.prototype._renderReservePasture = function (ctx, w, h, unit, nb) {
+    // Distant Highland Ridge
+    ctx.fillStyle = lerpColor('#76b377', '#1a2e2c', nb);
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.53);
+    ctx.quadraticCurveTo(w * 0.20, h * 0.36, w * 0.44, h * 0.50);
+    ctx.quadraticCurveTo(w * 0.72, h * 0.34, w, h * 0.49);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+
+    // Rolling Golden-Sage Reserve Hills
+    ctx.fillStyle = lerpColor('#8ac964', '#1e3828', nb);
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.56);
+    ctx.quadraticCurveTo(w * 0.35, h * 0.46, w * 0.65, h * 0.55);
+    ctx.quadraticCurveTo(w * 0.85, h * 0.49, w, h * 0.55);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+
+    // Lush Reserve Meadow
+    var grassGrad = ctx.createLinearGradient(0, h * 0.54, 0, h);
+    grassGrad.addColorStop(0, lerpColor('#7bc45c', '#193022', nb));
+    grassGrad.addColorStop(1, lerpColor('#4e913e', '#112117', nb));
+    ctx.fillStyle = grassGrad;
+    ctx.fillRect(0, h * 0.54, w, h * 0.46);
+
+    // Sparkling Meadow Pond (right side)
+    ctx.fillStyle = lerpColor('#5bc0eb', '#1d4063', nb);
+    ctx.beginPath();
+    ctx.ellipse(w * 0.80, h * 0.72, w * 0.14, h * 0.075, -0.06, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = lerpColor('#a8e4ff', '#3a668f', nb);
+    ctx.lineWidth = 1.5;
+    var ripple = Math.sin(this.time * 2.5) * 4;
+    ctx.beginPath();
+    ctx.ellipse(w * 0.79, h * 0.71, w * 0.06 + ripple, h * 0.025, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Cozy Wooden Windmill (left background)
+    this._drawWindmill(ctx, w * 0.16, h * 0.55, Math.min(w, h) * 0.28, nb);
+
+    // Tall Shade Oak Tree (right background)
+    this._drawOakTree(ctx, w * 0.86, h * 0.55, Math.min(w, h) * 0.25, nb);
+
+    // Split-Rail Reserve Fence
+    this._drawFence(ctx, w, h * 0.56, nb);
+
+    // Wildflowers
+    for (var fl = 0; fl < this.flowers.length; fl++) {
+      var fw = this.flowers[fl];
+      ctx.fillStyle = nb > 0.5 ? 'rgba(200,210,190,0.35)' : fw.color;
+      ctx.beginPath();
+      ctx.arc(fw.x * w, fw.y * h, fw.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Reserve Grown Cattle (sorted by Y-depth)
+    if (this.state.reserveCattle.length === 0) {
+      ctx.save();
+      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = nb > 0.5 ? 'rgba(225, 236, 255, 0.82)' : 'rgba(38, 48, 28, 0.78)';
+      ctx.fillText('Sunny Meadow Reserve awaits your grown calves!', w * 0.5, h * 0.67);
+      ctx.font = '600 11px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('Open the Herd menu (🐮) to move calves here or raise 5+ calves.', w * 0.5, h * 0.73);
+      ctx.restore();
+      return;
+    }
+
+    var sorted = this.state.reserveCattle.slice().sort(function (a, b) { return a.y - b.y; });
+    for (var i = 0; i < sorted.length; i++) {
+      var animal = sorted[i];
+      var breed = getBreedById(animal.breedId);
+      this._drawBreedCow(ctx, {
+        x: animal.x * w,
+        y: animal.y * h,
+        s: unit * 0.86,
+        nb: nb,
+        breed: breed,
+        facing: animal.facing || 1,
+        sleeping: this.state.isNight,
+        tailPhase: animal.tailPhase || 0,
+        mooTimer: animal.mooTimer || 0,
+        mooText: animal.mooText || '',
+        headLift: animal.mooTimer > 0 ? -unit * 0.08 : 0,
+        isBlinking: false,
+        milkLevel: 45,
+        showUdder: false,
+        showBell: false,
+        isMilking: false,
+        name: animal.name
+      });
+    }
+  };
+
+  Game.prototype._drawWindmill = function (ctx, cx, groundY, size, nb) {
+    var tw = size * 0.34;
+    var th = size * 1.05;
+    // Wooden tower
+    ctx.fillStyle = lerpColor('#9e744c', '#3d2d21', nb);
+    ctx.beginPath();
+    ctx.moveTo(cx - tw * 0.7, groundY);
+    ctx.lineTo(cx - tw * 0.32, groundY - th);
+    ctx.lineTo(cx + tw * 0.32, groundY - th);
+    ctx.lineTo(cx + tw * 0.7, groundY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Spinning wooden blades
+    ctx.save();
+    ctx.translate(cx, groundY - th + 6);
+    ctx.rotate(this.time * 0.55);
+    ctx.strokeStyle = lerpColor('#f2e6cf', '#6e768a', nb);
+    ctx.lineWidth = 3;
+    for (var b = 0; b < 4; b++) {
+      ctx.rotate(Math.PI * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -size * 0.44);
+      ctx.stroke();
+      ctx.fillStyle = lerpColor('#f5eedc', '#78849e', nb);
+      ctx.globalAlpha = 0.78;
+      ctx.fillRect(2, -size * 0.42, size * 0.13, size * 0.28);
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+  };
+
+  Game.prototype._drawOakTree = function (ctx, cx, groundY, size, nb) {
+    ctx.fillStyle = lerpColor('#785032', '#2e1f15', nb);
+    ctx.fillRect(cx - size * 0.12, groundY - size * 0.65, size * 0.24, size * 0.65);
+
+    ctx.fillStyle = lerpColor('#4c8f43', '#193322', nb);
+    ctx.beginPath();
+    ctx.arc(cx, groundY - size * 0.85, size * 0.46, 0, Math.PI * 2);
+    ctx.arc(cx - size * 0.32, groundY - size * 0.70, size * 0.34, 0, Math.PI * 2);
+    ctx.arc(cx + size * 0.32, groundY - size * 0.70, size * 0.34, 0, Math.PI * 2);
+    ctx.fill();
+  };
+
   Game.prototype._drawMotherCow = function (ctx, x, y, s, nb) {
-    var sleeping = this.state.isNight;
-    var breathe = Math.sin(this.time * (sleeping ? 2.0 : 3.4)) * (s * 0.025);
-    var facing = this.cowVis.facing;
-    var cow = this.state.cow;
+    var breed = getBreedById(this.state.cowBreed);
+    var headLift = this.cowVis.mooTimer > 0
+      ? -s * 0.10
+      : (this.cowVis.chewTimer > 0 || this.cowVis.drinkTimer > 0 ? s * 0.12 : 0);
+
+    this._drawBreedCow(ctx, {
+      x: x,
+      y: y,
+      s: s,
+      nb: nb,
+      breed: breed,
+      facing: this.cowVis.facing,
+      sleeping: this.state.isNight,
+      tailPhase: this.cowVis.tailPhase,
+      mooTimer: this.cowVis.mooTimer,
+      mooText: this.cowVis.mooText,
+      headLift: headLift,
+      isBlinking: this.cowVis.isBlinking,
+      milkLevel: this.state.cow.milk,
+      showUdder: true,
+      showBell: !!this.state.upgrades.bell,
+      isMilking: this.milking.active && this.milking.squirtTimer > 0,
+      name: this.state.cowName
+    });
+  };
+
+  Game.prototype._drawBreedCow = function (ctx, opt) {
+    var x = opt.x, y = opt.y, s = opt.s, nb = opt.nb, breed = opt.breed;
+    var sleeping = opt.sleeping;
+    var breathe = Math.sin(this.time * (sleeping ? 2.0 : 3.4) + x * 0.02) * (s * 0.025);
+    var facing = opt.facing || 1;
 
     ctx.save();
     ctx.translate(x, y);
@@ -2433,27 +3312,27 @@
 
     ctx.scale(facing, 1);
 
-    // Tail (swishing gently)
-    var tailSwing = Math.sin(this.cowVis.tailPhase) * 0.35;
+    // Tail
+    var tailSwing = Math.sin(opt.tailPhase || 0) * 0.35;
     ctx.save();
     ctx.translate(-s * 0.68, sleeping ? s * 0.04 : -s * 0.06);
     ctx.rotate(tailSwing);
-    ctx.strokeStyle = lerpColor('#f2ede2', '#8f96a6', nb);
+    ctx.strokeStyle = lerpColor(breed.tail, breed.nightTail, nb);
     ctx.lineWidth = Math.max(3, s * 0.08);
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.quadraticCurveTo(-s * 0.18, s * 0.18, -s * 0.12, s * 0.38);
     ctx.stroke();
-    ctx.fillStyle = lerpColor('#2d2d34', '#16171d', nb);
+    ctx.fillStyle = lerpColor(breed.spot, breed.nightSpot, nb);
     ctx.beginPath();
     ctx.ellipse(-s * 0.12, s * 0.42, s * 0.08, s * 0.11, 0.2, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
-    // Legs (tucked when sleeping, standing when awake)
+    // Legs & Udder when awake
     if (!sleeping) {
-      var legColor = lerpColor('#f4efe5', '#9aa2b3', nb);
+      var legColor = lerpColor(breed.leg, breed.nightLeg, nb);
       var hoofColor = lerpColor('#35353d', '#16171d', nb);
       var legXs = [-s * 0.45, -s * 0.24, s * 0.22, s * 0.43];
       for (var l = 0; l < legXs.length; l++) {
@@ -2463,50 +3342,98 @@
         ctx.fillRect(legXs[l] - s * 0.08, s * 0.44, s * 0.16, s * 0.09);
       }
 
-      // Udder (visibly fuller when milk is high!)
-      var udderScale = 0.72 + (cow.milk / 100) * 0.48;
-      ctx.fillStyle = lerpColor('#f6b8c0', '#8c6978', nb);
-      ctx.beginPath();
-      ctx.ellipse(-s * 0.14, s * 0.27, s * 0.22 * udderScale, s * 0.14 * udderScale, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Animated milk stream during milking
-      if (this.milking.active && this.milking.squirtTimer > 0) {
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 3;
+      if (opt.showUdder) {
+        var udderScale = 0.72 + ((opt.milkLevel || 50) / 100) * 0.48;
+        ctx.fillStyle = lerpColor('#f6b8c0', '#8c6978', nb);
         ctx.beginPath();
-        ctx.moveTo(-s * 0.18, s * 0.38);
-        ctx.lineTo(-s * 0.04, s * 0.62);
-        ctx.moveTo(-s * 0.10, s * 0.38);
-        ctx.lineTo(s * 0.02, s * 0.62);
-        ctx.stroke();
+        ctx.ellipse(-s * 0.14, s * 0.27, s * 0.22 * udderScale, s * 0.14 * udderScale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (opt.isMilking) {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.18, s * 0.38);
+          ctx.lineTo(-s * 0.04, s * 0.62);
+          ctx.moveTo(-s * 0.10, s * 0.38);
+          ctx.lineTo(s * 0.02, s * 0.62);
+          ctx.stroke();
+        }
       }
     }
 
     // Main Torso
     var bodyY = (sleeping ? s * 0.06 : -s * 0.04) + breathe;
-    ctx.fillStyle = lerpColor('#fbf8f1', '#9ea6b8', nb);
+    ctx.fillStyle = lerpColor(breed.base, breed.nightBase, nb);
     ctx.beginPath();
-    ctx.ellipse(0, bodyY, s * 0.72, s * 0.44, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, bodyY, s * 0.72, s * (breed.shaggy ? 0.48 : 0.44), 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = lerpColor('#d8cfbe', '#525b70', nb);
+    ctx.strokeStyle = lerpColor(breed.stroke, breed.nightStroke, nb);
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Signature Holstein Spots
-    ctx.fillStyle = lerpColor('#2d2e36', '#1c202b', nb);
-    ctx.beginPath();
-    ctx.ellipse(-s * 0.22, bodyY - s * 0.12, s * 0.24, s * 0.18, -0.25, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(s * 0.22, bodyY + s * 0.06, s * 0.19, s * 0.15, 0.35, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(-s * 0.46, bodyY + s * 0.06, s * 0.13, s * 0.11, 0.1, 0, Math.PI * 2);
-    ctx.fill();
+    // Breed-Specific Coat Patterns!
+    var patColor = lerpColor(breed.spot, breed.nightSpot, nb);
+    if (breed.pattern === 'spots') {
+      // Classic Holstein dairy spots
+      ctx.fillStyle = patColor;
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.22, bodyY - s * 0.12, s * 0.24, s * 0.18, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(s * 0.22, bodyY + s * 0.06, s * 0.19, s * 0.15, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.46, bodyY + s * 0.06, s * 0.13, s * 0.11, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (breed.pattern === 'belt') {
+      // Belted Galloway crisp white middle belt
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(0, bodyY, s * 0.71, s * 0.47, 0, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = patColor;
+      ctx.fillRect(-s * 0.24, bodyY - s * 0.52, s * 0.48, s * 1.04);
+      ctx.restore();
+    } else if (breed.pattern === 'shaggy') {
+      // Scottish Highland shaggy ginger fur fringe along belly & back
+      ctx.fillStyle = patColor;
+      for (var t = -4; t <= 4; t++) {
+        ctx.beginPath();
+        ctx.arc(t * s * 0.13, bodyY + s * 0.35, s * 0.11, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = lerpColor(breed.base, breed.nightBase, nb);
+      for (var tb = -3; tb <= 3; tb++) {
+        ctx.beginPath();
+        ctx.arc(tb * s * 0.15, bodyY - s * 0.38, s * 0.11, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (breed.pattern === 'speckled') {
+      // Ayrshire mahogany-red patches & speckles
+      ctx.fillStyle = patColor;
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.18, bodyY - s * 0.10, s * 0.25, s * 0.17, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(s * 0.24, bodyY - s * 0.08, s * 0.16, s * 0.12, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-s * 0.44, bodyY + s * 0.08, s * 0.09, 0, Math.PI * 2);
+      ctx.arc(s * 0.04, bodyY + s * 0.16, s * 0.08, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (breed.pattern === 'fawn' || breed.pattern === 'alpine') {
+      // Soft lighter belly shading for Jersey & Brown Swiss
+      ctx.fillStyle = lerpColor('#f2dfc4', '#6b6359', nb);
+      ctx.globalAlpha = 0.42;
+      ctx.beginPath();
+      ctx.ellipse(0, bodyY + s * 0.18, s * 0.50, s * 0.18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
 
     // Brass Cowbell Upgrade
-    if (this.state.upgrades.bell) {
+    if (opt.showBell) {
       ctx.fillStyle = '#c84b31';
       ctx.fillRect(s * 0.42, bodyY - s * 0.16, s * 0.12, s * 0.34);
       ctx.fillStyle = '#f2c14e';
@@ -2515,68 +3442,106 @@
       ctx.fill();
     }
 
-    // Head (lifts when mooing, lowers when grazing/drinking)
-    var headLift = this.cowVis.mooTimer > 0 ? -s * 0.10 : (this.cowVis.chewTimer > 0 || this.cowVis.drinkTimer > 0 ? s * 0.12 : 0);
+    // Head
     var hx = s * 0.68;
-    var hy = bodyY - s * 0.18 + headLift;
+    var hy = bodyY - s * 0.18 + (opt.headLift || 0);
 
     ctx.save();
     ctx.translate(hx, hy);
-    if (this.cowVis.mooTimer > 0) ctx.rotate(-0.18);
+    if (opt.mooTimer > 0) ctx.rotate(-0.18);
 
     // Ears
-    ctx.fillStyle = lerpColor('#fbf8f1', '#9ea6b8', nb);
+    ctx.fillStyle = lerpColor(breed.base, breed.nightBase, nb);
     ctx.beginPath();
     ctx.ellipse(-s * 0.16, -s * 0.16, s * 0.16, s * 0.08, -0.45, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = lerpColor('#f2b6bf', '#7c616e', nb);
+    ctx.fillStyle = lerpColor(breed.earInner, breed.nightEarInner, nb);
     ctx.beginPath();
     ctx.ellipse(-s * 0.16, -s * 0.16, s * 0.10, s * 0.045, -0.45, 0, Math.PI * 2);
     ctx.fill();
 
-    // Small cute horns
-    ctx.fillStyle = lerpColor('#e5d2a3', '#756f5d', nb);
-    ctx.beginPath();
-    ctx.moveTo(-s * 0.12, -s * 0.22);
-    ctx.quadraticCurveTo(-s * 0.20, -s * 0.38, -s * 0.04, -s * 0.34);
-    ctx.closePath();
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(s * 0.06, -s * 0.24);
-    ctx.quadraticCurveTo(s * 0.04, -s * 0.40, s * 0.18, -s * 0.34);
-    ctx.closePath();
-    ctx.fill();
+    // Breed-Specific Horns!
+    var hornColor = lerpColor('#ead7aa', '#78715e', nb);
+    if (breed.horns === 'wide') {
+      // Iconic sweeping Scottish Highland horns
+      ctx.strokeStyle = hornColor;
+      ctx.lineWidth = Math.max(4, s * 0.085);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.10, -s * 0.20);
+      ctx.quadraticCurveTo(-s * 0.44, -s * 0.28, -s * 0.46, -s * 0.48);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(s * 0.08, -s * 0.22);
+      ctx.quadraticCurveTo(s * 0.38, -s * 0.30, s * 0.46, -s * 0.48);
+      ctx.stroke();
+    } else if (breed.horns === 'lyre') {
+      // Ayrshire upturned lyre horns
+      ctx.strokeStyle = hornColor;
+      ctx.lineWidth = Math.max(3, s * 0.065);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.10, -s * 0.22);
+      ctx.quadraticCurveTo(-s * 0.24, -s * 0.34, -s * 0.14, -s * 0.44);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(s * 0.06, -s * 0.23);
+      ctx.quadraticCurveTo(s * 0.22, -s * 0.34, s * 0.20, -s * 0.45);
+      ctx.stroke();
+    } else if (breed.horns !== 'none') {
+      ctx.fillStyle = hornColor;
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.12, -s * 0.22);
+      ctx.quadraticCurveTo(-s * 0.20, -s * 0.38, -s * 0.04, -s * 0.34);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(s * 0.06, -s * 0.24);
+      ctx.quadraticCurveTo(s * 0.04, -s * 0.40, s * 0.18, -s * 0.34);
+      ctx.closePath();
+      ctx.fill();
+    }
 
     // Head Base
-    ctx.fillStyle = lerpColor('#fbf8f1', '#9ea6b8', nb);
+    ctx.fillStyle = lerpColor(breed.base, breed.nightBase, nb);
     ctx.beginPath();
     ctx.ellipse(0, 0, s * 0.28, s * 0.24, 0.1, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = lerpColor('#d8cfbe', '#525b70', nb);
+    ctx.strokeStyle = lerpColor(breed.stroke, breed.nightStroke, nb);
     ctx.lineWidth = 1.8;
     ctx.stroke();
 
-    // Eye patch spot
-    ctx.fillStyle = lerpColor('#2d2e36', '#1c202b', nb);
-    ctx.beginPath();
-    ctx.ellipse(s * 0.04, -s * 0.05, s * 0.12, s * 0.11, 0.2, 0, Math.PI * 2);
-    ctx.fill();
+    // Eye patch spot for Holstein / Ayrshire
+    if (breed.pattern === 'spots' || breed.pattern === 'speckled') {
+      ctx.fillStyle = patColor;
+      ctx.beginPath();
+      ctx.ellipse(s * 0.04, -s * 0.05, s * 0.12, s * 0.11, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Pale muzzle ring for Brown Swiss
+    if (breed.pattern === 'alpine') {
+      ctx.fillStyle = lerpColor('#e3d4c3', '#7d756d', nb);
+      ctx.beginPath();
+      ctx.ellipse(s * 0.17, s * 0.09, s * 0.23, s * 0.16, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     // Snout / Muzzle
-    ctx.fillStyle = lerpColor('#f7c6cd', '#8f727e', nb);
+    ctx.fillStyle = lerpColor(breed.muzzle, breed.nightMuzzle, nb);
     ctx.beginPath();
     ctx.ellipse(s * 0.18, s * 0.10, s * 0.20, s * 0.14, 0.08, 0, Math.PI * 2);
     ctx.fill();
 
     // Nostrils
-    ctx.fillStyle = lerpColor('#9c6670', '#4f3a43', nb);
+    ctx.fillStyle = lerpColor(breed.nostril, breed.nightNostril, nb);
     ctx.beginPath();
     ctx.arc(s * 0.14, s * 0.08, s * 0.032, 0, Math.PI * 2);
     ctx.arc(s * 0.26, s * 0.09, s * 0.032, 0, Math.PI * 2);
     ctx.fill();
 
     // Open mouth when mooing!
-    if (this.cowVis.mooTimer > 0) {
+    if (opt.mooTimer > 0) {
       ctx.fillStyle = '#7a2e3a';
       ctx.beginPath();
       ctx.ellipse(s * 0.21, s * 0.19, s * 0.075, s * 0.055, 0, 0, Math.PI * 2);
@@ -2584,7 +3549,7 @@
     }
 
     // Eye (closed when sleeping or blinking)
-    if (sleeping || this.cowVis.isBlinking) {
+    if (sleeping || opt.isBlinking) {
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -2601,21 +3566,39 @@
       ctx.fill();
     }
 
+    // Fluffy Highland Forehead Bangs (iconic peek-a-boo hair!)
+    if (breed.pattern === 'shaggy') {
+      ctx.fillStyle = lerpColor('#d47b3a', '#734423', nb);
+      ctx.beginPath();
+      ctx.ellipse(s * 0.02, -s * 0.14, s * 0.21, s * 0.10, 0.12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.08, -s * 0.14);
+      ctx.lineTo(s * 0.02, -s * 0.02);
+      ctx.lineTo(s * 0.11, -s * 0.12);
+      ctx.lineTo(s * 0.18, -s * 0.03);
+      ctx.lineTo(s * 0.22, -s * 0.15);
+      ctx.closePath();
+      ctx.fill();
+    }
+
     ctx.restore();
     ctx.restore();
 
     // Speech Bubble when Mooing!
-    if (this.cowVis.mooTimer > 0 && this.cowVis.mooText) {
-      this._drawSpeechBubble(ctx, x + facing * s * 0.65, y - s * 0.78, this.cowVis.mooText);
+    if (opt.mooTimer > 0 && opt.mooText) {
+      this._drawSpeechBubble(ctx, x + facing * s * 0.65, y - s * 0.78, opt.mooText);
     }
 
-    // Nameplate below Bella
-    ctx.save();
-    ctx.font = '700 12px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = nb > 0.5 ? 'rgba(235, 242, 255, 0.85)' : 'rgba(40, 32, 22, 0.82)';
-    ctx.fillText(this.state.cowName, x, y + (sleeping ? s * 0.56 : s * 0.74));
-    ctx.restore();
+    // Nameplate
+    if (opt.name) {
+      ctx.save();
+      ctx.font = '700 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = nb > 0.5 ? 'rgba(235, 242, 255, 0.85)' : 'rgba(40, 32, 22, 0.82)';
+      ctx.fillText(opt.name, x, y + (sleeping ? s * 0.56 : s * 0.74));
+      ctx.restore();
+    }
   };
 
   Game.prototype._drawBull = function (ctx, x, y, s, nb) {
@@ -2710,13 +3693,13 @@
     ctx.save();
     ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(45, 30, 18, 0.85)';
-    ctx.fillText('Barnaby', x, y + s * 0.72);
+    ctx.fillStyle = nb > 0.5 ? 'rgba(235, 242, 255, 0.85)' : 'rgba(45, 30, 18, 0.85)';
+    ctx.fillText(this.state.bullName || 'Barnaby', x, y + s * 0.72);
     ctx.restore();
   };
 
   Game.prototype._drawCalf = function (ctx, calf, s, nb) {
-    var coat = CALF_COATS[calf.coatIndex % CALF_COATS.length];
+    var breed = getBreedById(calf.breedId);
     var sleeping = this.state.isNight;
     var growScale = 1 + Math.min(calf.ageDays || 0, 3) * 0.08;
     var cs = s * growScale;
@@ -2740,40 +3723,50 @@
     if (!sleeping) {
       var legXs = [-cs * 0.38, -cs * 0.18, cs * 0.18, cs * 0.38];
       for (var l = 0; l < legXs.length; l++) {
-        ctx.fillStyle = lerpColor(coat.base, '#7d8596', nb);
+        ctx.fillStyle = lerpColor(breed.leg, breed.nightLeg, nb);
         ctx.fillRect(legXs[l] - cs * 0.07, cs * 0.10, cs * 0.14, cs * 0.36);
       }
     }
 
     // Body
     var bodyY = sleeping ? cs * 0.08 : -cs * 0.02;
-    ctx.fillStyle = lerpColor(coat.base, '#8890a3', nb);
+    ctx.fillStyle = lerpColor(breed.base, breed.nightBase, nb);
     ctx.beginPath();
-    ctx.ellipse(0, bodyY, cs * 0.66, cs * 0.40, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, bodyY, cs * 0.66, cs * (breed.shaggy ? 0.44 : 0.40), 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Spot
-    ctx.fillStyle = lerpColor(coat.spot, '#323847', nb);
-    ctx.beginPath();
-    ctx.ellipse(-cs * 0.12, bodyY - cs * 0.05, cs * 0.24, cs * 0.18, -0.2, 0, Math.PI * 2);
-    ctx.fill();
+    // Breed pattern on calf
+    if (breed.pattern === 'belt') {
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(0, bodyY, cs * 0.65, cs * 0.43, 0, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = lerpColor(breed.spot, breed.nightSpot, nb);
+      ctx.fillRect(-cs * 0.22, bodyY - cs * 0.46, cs * 0.44, cs * 0.92);
+      ctx.restore();
+    } else if (breed.pattern === 'spots' || breed.pattern === 'speckled') {
+      ctx.fillStyle = lerpColor(breed.spot, breed.nightSpot, nb);
+      ctx.beginPath();
+      ctx.ellipse(-cs * 0.12, bodyY - cs * 0.05, cs * 0.24, cs * 0.18, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     // Head
     ctx.save();
     ctx.translate(cs * 0.62, bodyY - cs * 0.18);
-    ctx.fillStyle = lerpColor(coat.base, '#8890a3', nb);
+    ctx.fillStyle = lerpColor(breed.base, breed.nightBase, nb);
     ctx.beginPath();
     ctx.ellipse(0, 0, cs * 0.30, cs * 0.26, 0.05, 0, Math.PI * 2);
     ctx.fill();
 
     // Floppy cute calf ear
-    ctx.fillStyle = lerpColor(coat.spot, '#323847', nb);
+    ctx.fillStyle = lerpColor(breed.spot, breed.nightSpot, nb);
     ctx.beginPath();
     ctx.ellipse(-cs * 0.18, -cs * 0.12, cs * 0.18, cs * 0.09, -0.5, 0, Math.PI * 2);
     ctx.fill();
 
     // Muzzle
-    ctx.fillStyle = lerpColor(coat.muzzle, '#7e6972', nb);
+    ctx.fillStyle = lerpColor(breed.muzzle, breed.nightMuzzle, nb);
     ctx.beginPath();
     ctx.ellipse(cs * 0.18, cs * 0.09, cs * 0.19, cs * 0.13, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -2793,6 +3786,14 @@
       ctx.fillStyle = '#fff';
       ctx.beginPath();
       ctx.arc(cs * 0.075, -cs * 0.055, cs * 0.02, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Cute fluffy Highland calf bangs!
+    if (breed.pattern === 'shaggy') {
+      ctx.fillStyle = lerpColor('#d47b3a', '#734423', nb);
+      ctx.beginPath();
+      ctx.ellipse(cs * 0.02, -cs * 0.15, cs * 0.22, cs * 0.11, 0.1, 0, Math.PI * 2);
       ctx.fill();
     }
 
