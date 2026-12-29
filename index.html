@@ -86,6 +86,20 @@
       </div>
     </section>
 
+    <!-- Moo Sound Source Switch Bar -->
+    <section class="moo-sound-bar" aria-label="Moo sound source">
+      <span class="moo-bar-label">📣 Moo:</span>
+      <div class="moo-segmented" role="group" aria-label="Switch moo sound type">
+        <button id="moo-mode-synthetic" class="moo-seg-btn active" type="button" data-moo-mode="synthetic">Synthetic</button>
+        <button id="moo-mode-online" class="moo-seg-btn" type="button" data-moo-mode="online">Public Domain</button>
+        <button id="moo-mode-local" class="moo-seg-btn" type="button" data-moo-mode="local">Local File</button>
+      </div>
+      <button id="moo-picker-btn" class="moo-browse-btn" type="button" title="Search Public Domain moos or choose a local audio file">
+        <span aria-hidden="true">🔍</span>
+        <span id="moo-active-label" class="moo-active-label">Synthetic</span>
+      </button>
+    </section>
+
     <!-- Wake-Up Milking Prompt Banner (Shown when cow wakes up) -->
     <div id="wakeup-banner" class="wakeup-banner hidden" role="alert" aria-live="assertive">
       <div class="wakeup-content">
@@ -337,6 +351,88 @@
 
         <div class="reset-row">
           <button id="reset-save-btn" class="btn-danger btn-sm" type="button">Reset Farm Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Moo Sound Picker: Synthetic / Public Domain Search / Local File Modal -->
+  <div id="modal-moo-sound" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-moo-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h2 id="modal-moo-title">📣 Moo Sound Source</h2>
+        <button class="close-x modal-close" data-close="modal-moo-sound" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="moo-modal-tabs" role="tablist" aria-label="Moo sound options">
+          <button id="moo-tab-synthetic" class="moo-tab-btn active" type="button" role="tab" aria-selected="true" data-moo-tab="synthetic">🎛️ Synthetic</button>
+          <button id="moo-tab-online" class="moo-tab-btn" type="button" role="tab" aria-selected="false" data-moo-tab="online">🌐 Public Domain</button>
+          <button id="moo-tab-local" class="moo-tab-btn" type="button" role="tab" aria-selected="false" data-moo-tab="local">📁 Local File</button>
+        </div>
+
+        <!-- Tab 1: Synthetic Moo -->
+        <div id="moo-pane-synthetic" class="moo-tab-pane">
+          <div class="moo-info-box">
+            <strong>Built-in Synthetic Cow Moo</strong>
+            <p class="muted-note">Generated live in your browser with Web Audio formant synthesis. Works 100% offline with distinct cow, bull, and calf voices.</p>
+            <div class="moo-pane-actions">
+              <button id="moo-test-synthetic" class="btn-secondary btn-sm" type="button">▶ Preview</button>
+              <button id="moo-use-synthetic" class="btn-primary btn-sm" type="button">Use Synthetic Moo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Online Public Domain Search (CC0 / PDM only) -->
+        <div id="moo-pane-online" class="moo-tab-pane hidden">
+          <div class="pd-notice">
+            <span class="pd-badge">Public Domain Only</span>
+            <span class="muted-note">Searches verified CC0 &amp; Public Domain recordings via Openverse &amp; Wikimedia Commons.</span>
+          </div>
+
+          <div id="moo-online-current" class="moo-current-card hidden">
+            <div>
+              <strong>Selected Recording:</strong>
+              <span id="moo-online-current-title">None</span>
+              <span id="moo-online-current-license" class="license-pill">CC0</span>
+            </div>
+            <button id="moo-online-preview-current" class="btn-secondary btn-sm" type="button">▶ Play</button>
+          </div>
+
+          <form id="moo-search-form" class="moo-search-form">
+            <input id="moo-search-input" class="name-input" type="search" value="cow moo" placeholder="Search public domain cow sounds..." aria-label="Search public domain moo sounds">
+            <button id="moo-search-submit" class="btn-primary btn-sm" type="submit">Search</button>
+          </form>
+
+          <div class="moo-quick-chips" aria-label="Quick search terms">
+            <button type="button" class="quick-chip" data-query="cow moo">cow moo</button>
+            <button type="button" class="quick-chip" data-query="cow">cow</button>
+            <button type="button" class="quick-chip" data-query="cattle">cattle</button>
+            <button type="button" class="quick-chip" data-query="bull">bull</button>
+            <button type="button" class="quick-chip" data-query="calf">calf</button>
+          </div>
+
+          <p id="moo-search-status" class="muted-note moo-search-status">Tap Search to find free Public Domain (CC0 / PDM) cow recordings online.</p>
+          <div id="moo-search-results" class="moo-results-list"></div>
+        </div>
+
+        <!-- Tab 3: Local Audio File -->
+        <div id="moo-pane-local" class="moo-tab-pane hidden">
+          <div class="moo-info-box">
+            <strong>Use Your Own Local Audio File</strong>
+            <p class="muted-note">Pick any audio file from your PC, Mac, iPhone, or Android device (MP3, WAV, M4A, AAC; OGG on supported browsers). Files up to 1.5 MB are saved automatically across sessions.</p>
+
+            <div class="local-file-row">
+              <label for="local-moo-input" class="btn-primary btn-sm file-pick-label">📁 Choose Audio File</label>
+              <input id="local-moo-input" class="visually-hidden" type="file" accept="audio/*">
+              <span id="local-moo-filename" class="local-filename">No file selected</span>
+            </div>
+
+            <div class="moo-pane-actions">
+              <button id="moo-preview-local" class="btn-secondary btn-sm" type="button" disabled>▶ Preview</button>
+              <button id="moo-use-local" class="btn-primary btn-sm" type="button" disabled>Use Local File</button>
+              <button id="moo-clear-local" class="btn-secondary btn-sm" type="button" disabled>Clear</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
