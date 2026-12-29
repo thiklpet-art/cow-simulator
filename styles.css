@@ -280,6 +280,313 @@ body.phase-night .switch-thumb {
   margin-left: auto;
 }
 
+/* Moo Sound Switch Bar */
+.moo-sound-bar {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 5px 10px;
+  box-shadow: var(--shadow-sm);
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.moo-bar-label {
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.moo-segmented {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+  gap: 2px;
+}
+
+.moo-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.moo-seg-btn.active {
+  background: var(--accent-green);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+.moo-browse-btn {
+  margin-left: auto;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 190px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.moo-active-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Moo Sound Picker Modal */
+.modal-card-wide {
+  max-width: 540px;
+}
+
+.moo-modal-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.moo-tab-btn {
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-card-soft);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.moo-tab-btn.active {
+  border-color: var(--accent-green);
+  background: var(--accent-green);
+  color: #ffffff;
+}
+
+.moo-info-box, .moo-current-card {
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.moo-current-card {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.moo-pane-actions {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pd-notice {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 8px;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.pd-badge, .license-pill, .fmt-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.pd-badge, .license-pill {
+  background: #386b32;
+  color: #ffffff;
+}
+
+.fmt-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+}
+
+.fmt-pill.warn-pill {
+  border-color: #d97706;
+  color: #b45309;
+}
+
+body.phase-night .fmt-pill.warn-pill {
+  color: #fbbf24;
+}
+
+.moo-search-form {
+  display: -webkit-flex;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.moo-quick-chips {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.quick-chip {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card-soft);
+  color: var(--text-main);
+  border-radius: var(--radius-pill);
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.moo-search-status {
+  margin-bottom: 8px;
+}
+
+.moo-results-list {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 250px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.moo-result-card {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  background: var(--bg-card-soft);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.moo-result-card.is-selected {
+  border-color: var(--accent-green);
+}
+
+.moo-result-info {
+  min-width: 0;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+}
+
+.moo-result-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moo-result-meta {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.moo-result-actions {
+  display: -webkit-flex;
+  display: flex;
+  gap: 5px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.local-file-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 10px;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.file-pick-label {
+  display: inline-block;
+  text-align: center;
+}
+
+.local-filename {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  word-break: break-all;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
 /* Morning Wake-Up Milking Banner */
 .wakeup-banner {
   display: -webkit-flex;
@@ -1004,11 +1311,43 @@ code {
     right: 10px;
     bottom: 10px;
   }
+
+  .moo-sound-bar {
+    padding: 4px 6px;
+    gap: 5px;
+  }
+
+  .moo-bar-label {
+    display: none;
+  }
+
+  .moo-seg-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .moo-browse-btn {
+    max-width: 110px;
+    padding: 4px 7px;
+  }
+
+  .moo-result-card {
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+  }
+
+  .moo-result-actions {
+    -webkit-justify-content: flex-end;
+    justify-content: flex-end;
+  }
 }
 
 /* Short Landscape Mobile Screens */
 @media (max-height: 460px) and (orientation: landscape) {
-  .resource-strip {
+  .resource-strip,
+  .moo-sound-bar {
     display: none;
   }
   .stats-panel {
