@@ -65,7 +65,13 @@
         bullCooldown: 18
       },
       calves: [],
-      manures: []
+      manures: [],
+      mooSound: {
+        mode: 'synthetic',
+        online: null,
+        localName: '',
+        localDataUrl: ''
+      }
     };
   }
 
@@ -159,10 +165,23 @@
     this.lastFrame = 0;
     this.uiSyncTimer = 0;
 
+    // Moo sound search & local file runtime
+    this.mooSearch = {
+      results: [],
+      loading: false,
+      previewUrl: '',
+      hasSearched: false,
+      requestId: 0
+    };
+    this._localSessionUrl = '';
+    this._testAudioEl = typeof document.createElement === 'function' ? document.createElement('audio') : null;
+
     this._initCalfVisuals();
+    this._applyMooSoundToAudio();
     this._bindDOM();
     this._applyPhaseToDOM();
     this._resizeCanvas();
+    this.syncMooBarUI();
     this.syncUI();
 
     if (this.state.needsMorningMilk && !this.state.isNight) {
@@ -213,6 +232,34 @@
       if (Array.isArray(parsed.manures)) {
         base.manures = parsed.manures.slice(0, 6);
       }
+      if (parsed.mooSound && typeof parsed.mooSound === 'object') {
+        var ms = parsed.mooSound;
+        if (ms.mode === 'synthetic' || ms.mode === 'online' || ms.mode === 'local') {
+          base.mooSound.mode = ms.mode;
+        }
+        if (ms.online && typeof ms.online.url === 'string' && ms.online.url) {
+          base.mooSound.online = {
+            url: ms.online.url,
+            title: typeof ms.online.title === 'string' ? ms.online.title : 'Public Domain Moo',
+            license: typeof ms.online.license === 'string' ? ms.online.license : 'Public Domain',
+            source: typeof ms.online.source === 'string' ? ms.online.source : 'Public Domain',
+            format: typeof ms.online.format === 'string' ? ms.online.format : ''
+          };
+        }
+        if (typeof ms.localName === 'string') {
+          base.mooSound.localName = ms.localName;
+        }
+        if (typeof ms.localDataUrl === 'string' && ms.localDataUrl.indexOf('data:audio/') === 0) {
+          base.mooSound.localDataUrl = ms.localDataUrl;
+        }
+        // If saved mode requires missing audio source, safely revert to synthetic
+        if (base.mooSound.mode === 'online' && !base.mooSound.online) {
+          base.mooSound.mode = 'synthetic';
+        }
+        if (base.mooSound.mode === 'local' && !base.mooSound.localDataUrl) {
+          base.mooSound.mode = 'synthetic';
+        }
+      }
     } catch (e) {
       // Safari Private Mode or corrupted storage fallback
     }
@@ -240,9 +287,21 @@
             bornDay: c.bornDay
           };
         }),
-        manures: this.state.manures
+        manures: this.state.manures,
+        mooSound: {
+          mode: this.state.mooSound.mode,
+          online: this.state.mooSound.online,
+          localName: this.state.mooSound.localName,
+          localDataUrl: this.state.mooSound.localDataUrl
+        }
       };
-      global.localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+      try {
+        global.localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+      } catch (quotaErr) {
+        // Retry without embedded local audio data URL if storage quota is tight
+        payload.mooSound.localDataUrl = '';
+        global.localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+      }
     } catch (e) {
       // Ignore storage quota / private mode errors
     }
@@ -378,10 +437,110 @@
     for (var b = 0; b < backdrops.length; b++) {
       backdrops[b].addEventListener('click', function (e) {
         if (e.target === this) {
-          this.classList.add('hidden');
+          self.closeModal(this.id);
         }
       });
     }
+
+    // Moo Sound Switch Bar & Modal Controls
+    var segBtns = document.querySelectorAll('.moo-seg-btn');
+    for (var sm = 0; sm < segBtns.length; sm++) {
+      segBtns[sm].addEventListener('click', function () {
+        var mode = this.getAttribute('data-moo-mode');
+        self.selectMooMode(mode);
+      });
+    }
+
+    document.getElementById('moo-picker-btn').addEventListener('click', function () {
+      self.openMooSoundModal(self.state.mooSound.mode);
+    });
+
+    var mooTabBtns = document.querySelectorAll('.moo-tab-btn');
+    for (var mt = 0; mt < mooTabBtns.length; mt++) {
+      mooTabBtns[mt].addEventListener('click', function () {
+        self.switchMooTab(this.getAttribute('data-moo-tab'));
+      });
+    }
+
+    document.getElementById('moo-test-synthetic').addEventListener('click', function () {
+      self.audio.stopPreview();
+      self.audio.playSyntheticMoo('normal');
+    });
+    document.getElementById('moo-use-synthetic').addEventListener('click', function () {
+      self.state.mooSound.mode = 'synthetic';
+      self._applyMooSoundToAudio();
+      self.saveState();
+      self.syncMooBarUI();
+      self.audio.playSyntheticMoo('normal');
+      self.toast('Switched to Synthetic Moo!');
+    });
+
+    document.getElementById('moo-search-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = document.getElementById('moo-search-input').value.trim();
+      self.searchPublicDomainMoos(q || 'cow moo');
+    });
+
+    var quickChips = document.querySelectorAll('.quick-chip');
+    for (var qc = 0; qc < quickChips.length; qc++) {
+      quickChips[qc].addEventListener('click', function () {
+        var q = this.getAttribute('data-query');
+        document.getElementById('moo-search-input').value = q;
+        self.searchPublicDomainMoos(q);
+      });
+    }
+
+    document.getElementById('moo-online-preview-current').addEventListener('click', function () {
+      var cur = self.state.mooSound.online;
+      if (cur && cur.url) {
+        self._togglePreviewUrl(cur.url);
+      }
+    });
+
+    document.getElementById('local-moo-input').addEventListener('change', function () {
+      if (this.files && this.files.length > 0) {
+        self._handleLocalMooFile(this.files[0]);
+      }
+      this.value = '';
+    });
+
+    document.getElementById('moo-preview-local').addEventListener('click', function () {
+      var url = self._getActiveLocalMooUrl();
+      if (url) {
+        self._togglePreviewUrl(url);
+      }
+    });
+
+    document.getElementById('moo-use-local').addEventListener('click', function () {
+      if (!self._getActiveLocalMooUrl()) {
+        self.toast('Choose a local audio file first.');
+        return;
+      }
+      self.state.mooSound.mode = 'local';
+      self._applyMooSoundToAudio();
+      self.saveState();
+      self.syncMooBarUI();
+      self.audio.playMoo('normal');
+      self.toast('Using local file: ' + (self.state.mooSound.localName || 'Audio File'));
+    });
+
+    document.getElementById('moo-clear-local').addEventListener('click', function () {
+      self.audio.stopPreview();
+      self.audio.clearLocalMoo();
+      if (self._localSessionUrl && global.URL && global.URL.revokeObjectURL) {
+        try { global.URL.revokeObjectURL(self._localSessionUrl); } catch (e) {}
+      }
+      self._localSessionUrl = '';
+      self.state.mooSound.localName = '';
+      self.state.mooSound.localDataUrl = '';
+      if (self.state.mooSound.mode === 'local') {
+        self.state.mooSound.mode = 'synthetic';
+      }
+      self._applyMooSoundToAudio();
+      self.saveState();
+      self.syncMooBarUI();
+      self.toast('Cleared local moo file.');
+    });
 
     // Rename Cow
     document.getElementById('save-name-btn').addEventListener('click', function () {
@@ -417,6 +576,10 @@
       if (global.confirm('Reset your entire farm and start fresh from Day 1?')) {
         try { global.localStorage.removeItem(SAVE_KEY); } catch (e) {}
         self.state = defaultState();
+        self.audio.clearLocalMoo();
+        self._localSessionUrl = '';
+        self._applyMooSoundToAudio();
+        self.syncMooBarUI();
         self.bull.active = false;
         self.stopMilking();
         self.hideWakeupBanner();
@@ -455,6 +618,7 @@
         self.closeModal('modal-herd');
         self.closeModal('modal-shop');
         self.closeModal('modal-info');
+        self.closeModal('modal-moo-sound');
       }
     });
   };
@@ -482,6 +646,518 @@
   Game.prototype.closeModal = function (id) {
     var el = document.getElementById(id);
     if (el) el.classList.add('hidden');
+    if (id === 'modal-moo-sound') {
+      this.audio.stopPreview();
+      this.mooSearch.previewUrl = '';
+      this._renderMooSearchResults();
+    }
+  };
+
+  /* ---------------- MOO SOUND SWITCH, PUBLIC DOMAIN SEARCH & LOCAL FILE ---------------- */
+
+  Game.prototype._getActiveLocalMooUrl = function () {
+    return this._localSessionUrl || this.state.mooSound.localDataUrl || '';
+  };
+
+  Game.prototype._applyMooSoundToAudio = function () {
+    var ms = this.state.mooSound;
+    this.audio.setOnlineMoo(ms.online);
+    var localUrl = this._getActiveLocalMooUrl();
+    if (localUrl) {
+      this.audio.setLocalMoo({ url: localUrl, name: ms.localName || 'Local Audio' });
+    } else {
+      this.audio.setLocalMoo(null);
+    }
+    this.audio.setMooMode(ms.mode);
+  };
+
+  Game.prototype.syncMooBarUI = function () {
+    var ms = this.state.mooSound;
+    var modes = ['synthetic', 'online', 'local'];
+    for (var i = 0; i < modes.length; i++) {
+      var btn = document.getElementById('moo-mode-' + modes[i]);
+      if (btn) {
+        if (ms.mode === modes[i]) btn.classList.add('active');
+        else btn.classList.remove('active');
+      }
+    }
+
+    var labelEl = document.getElementById('moo-active-label');
+    if (labelEl) {
+      if (ms.mode === 'online' && ms.online && ms.online.title) {
+        labelEl.textContent = ms.online.title;
+      } else if (ms.mode === 'local' && ms.localName) {
+        labelEl.textContent = ms.localName;
+      } else {
+        labelEl.textContent = 'Synthetic';
+      }
+    }
+
+    // Update online selected banner inside modal
+    var curBox = document.getElementById('moo-online-current');
+    if (curBox) {
+      if (ms.online && ms.online.url) {
+        curBox.classList.remove('hidden');
+        document.getElementById('moo-online-current-title').textContent = ms.online.title;
+        document.getElementById('moo-online-current-license').textContent = ms.online.license || 'Public Domain';
+      } else {
+        curBox.classList.add('hidden');
+      }
+    }
+
+    // Update local file panel inside modal
+    var hasLocal = !!this._getActiveLocalMooUrl();
+    var fileLabel = document.getElementById('local-moo-filename');
+    if (fileLabel) {
+      fileLabel.textContent = hasLocal ? (ms.localName || 'Local audio loaded') : 'No file selected';
+    }
+    var prevBtn = document.getElementById('moo-preview-local');
+    var useBtn = document.getElementById('moo-use-local');
+    var clrBtn = document.getElementById('moo-clear-local');
+    if (prevBtn) prevBtn.disabled = !hasLocal;
+    if (useBtn) useBtn.disabled = !hasLocal;
+    if (clrBtn) clrBtn.disabled = !hasLocal;
+  };
+
+  Game.prototype.selectMooMode = function (mode) {
+    if (mode === 'synthetic') {
+      this.state.mooSound.mode = 'synthetic';
+      this._applyMooSoundToAudio();
+      this.saveState();
+      this.syncMooBarUI();
+      this.toast('Moo sound: Synthetic');
+      return;
+    }
+
+    if (mode === 'online') {
+      if (this.state.mooSound.online && this.state.mooSound.online.url) {
+        this.state.mooSound.mode = 'online';
+        this._applyMooSoundToAudio();
+        this.saveState();
+        this.syncMooBarUI();
+        this.toast('Moo sound: ' + this.state.mooSound.online.title);
+      } else {
+        this.openMooSoundModal('online');
+      }
+      return;
+    }
+
+    if (mode === 'local') {
+      if (this._getActiveLocalMooUrl()) {
+        this.state.mooSound.mode = 'local';
+        this._applyMooSoundToAudio();
+        this.saveState();
+        this.syncMooBarUI();
+        this.toast('Moo sound: ' + (this.state.mooSound.localName || 'Local File'));
+      } else {
+        this.openMooSoundModal('local');
+      }
+    }
+  };
+
+  Game.prototype.openMooSoundModal = function (tab) {
+    this.syncMooBarUI();
+    this.switchMooTab(tab || this.state.mooSound.mode || 'synthetic');
+    this.openModal('modal-moo-sound');
+  };
+
+  Game.prototype.switchMooTab = function (tab) {
+    var tabs = ['synthetic', 'online', 'local'];
+    var activeTab = tabs.indexOf(tab) !== -1 ? tab : 'synthetic';
+    for (var i = 0; i < tabs.length; i++) {
+      var t = tabs[i];
+      var btn = document.getElementById('moo-tab-' + t);
+      var pane = document.getElementById('moo-pane-' + t);
+      if (btn) {
+        if (t === activeTab) {
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-selected', 'false');
+        }
+      }
+      if (pane) {
+        if (t === activeTab) pane.classList.remove('hidden');
+        else pane.classList.add('hidden');
+      }
+    }
+
+    // Automatically run initial public domain search when first opening the tab
+    if (activeTab === 'online' && !this.mooSearch.hasSearched && !this.mooSearch.loading) {
+      var initialQ = document.getElementById('moo-search-input').value.trim() || 'cow moo';
+      this.searchPublicDomainMoos(initialQ);
+    }
+  };
+
+  Game.prototype._isVerifiedPublicDomain = function (licenseStr, licenseUrl) {
+    var l = (licenseStr || '').toLowerCase().trim();
+    var u = (licenseUrl || '').toLowerCase().trim();
+
+    // Explicitly block non-public-domain licenses (CC-BY, NC, ND, SA, GPL, etc.)
+    if (u.indexOf('/licenses/by') !== -1 || l.indexOf('cc-by') !== -1 || l.indexOf('cc by') !== -1 || l === 'by') {
+      return false;
+    }
+
+    if (
+      l === 'cc0' ||
+      l === 'pdm' ||
+      l === 'pd' ||
+      l === 'cc-zero' ||
+      l === 'public domain' ||
+      l.indexOf('cc0') === 0 ||
+      l.indexOf('pd-') === 0 ||
+      l.indexOf('public domain') !== -1
+    ) {
+      return true;
+    }
+
+    if (u.indexOf('creativecommons.org/publicdomain/zero') !== -1 || u.indexOf('creativecommons.org/publicdomain/mark') !== -1) {
+      return true;
+    }
+
+    return false;
+  };
+
+  Game.prototype._canBrowserPlay = function (format, mime) {
+    if (!this._testAudioEl || typeof this._testAudioEl.canPlayType !== 'function') return true;
+    var f = (format || '').toLowerCase();
+    var m = (mime || '').toLowerCase();
+    if (!m) {
+      if (f === 'mp3') m = 'audio/mpeg';
+      else if (f === 'wav') m = 'audio/wav';
+      else if (f === 'm4a' || f === 'mp4') m = 'audio/mp4';
+      else if (f === 'aac') m = 'audio/aac';
+      else if (f === 'flac') m = 'audio/flac';
+      else if (f === 'ogg' || f === 'oga') m = 'audio/ogg; codecs="vorbis"';
+      else if (f === 'opus') m = 'audio/ogg; codecs="opus"';
+      else if (f === 'webm') m = 'audio/webm';
+    }
+    if (!m) return true;
+    var res = this._testAudioEl.canPlayType(m);
+    return res === 'probably' || res === 'maybe';
+  };
+
+  Game.prototype._extractFormat = function (url, fallback) {
+    if (fallback) return String(fallback).toLowerCase().replace(/^\./, '');
+    if (!url) return '';
+    var clean = url.split('?')[0].split('#')[0];
+    var parts = clean.split('.');
+    return parts.length > 1 ? parts[parts.length - 1].toLowerCase() : '';
+  };
+
+  Game.prototype._formatDuration = function (seconds) {
+    if (typeof seconds !== 'number' || !isFinite(seconds) || seconds <= 0) return '';
+    var s = Math.round(seconds);
+    var m = Math.floor(s / 60);
+    var rem = s % 60;
+    return m > 0 ? (m + ':' + (rem < 10 ? '0' + rem : rem)) : (rem + 's');
+  };
+
+  Game.prototype.searchPublicDomainMoos = function (query) {
+    var self = this;
+    var statusEl = document.getElementById('moo-search-status');
+    var listEl = document.getElementById('moo-search-results');
+
+    if (typeof global.fetch !== 'function') {
+      statusEl.textContent = 'Online search is unavailable in this browser. Use Synthetic or Local File instead.';
+      return;
+    }
+
+    this.mooSearch.hasSearched = true;
+    this.mooSearch.loading = true;
+    this.mooSearch.requestId += 1;
+    var reqId = this.mooSearch.requestId;
+
+    statusEl.textContent = 'Searching Public Domain (CC0 / PDM) recordings for "' + query + '"...';
+    listEl.innerHTML = '';
+
+    var ovUrl = 'https://api.openverse.org/v1/audio/?q=' + encodeURIComponent(query) + '&license=cc0,pdm&page_size=15';
+    var wmSearch = 'filetype:audio ' + query;
+    var wmUrl = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=' +
+      encodeURIComponent(wmSearch) + '&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url|mime|extmetadata|duration';
+
+    var fetchOpenverse = global.fetch(ovUrl, { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var out = [];
+        if (!data || !Array.isArray(data.results)) return out;
+        for (var i = 0; i < data.results.length; i++) {
+          var item = data.results[i];
+          if (!self._isVerifiedPublicDomain(item.license, item.license_url)) continue;
+
+          var chosenUrl = item.url || '';
+          var chosenFmt = self._extractFormat(chosenUrl, item.filetype);
+
+          // If primary file isn't playable on this browser (e.g. OGG on iPhone X Safari), check alt_files for MP3/WAV
+          if (chosenUrl && !self._canBrowserPlay(chosenFmt, '') && Array.isArray(item.alt_files)) {
+            for (var a = 0; a < item.alt_files.length; a++) {
+              var af = item.alt_files[a];
+              if (af && af.url) {
+                var afFmt = self._extractFormat(af.url, af.filetype);
+                if (self._canBrowserPlay(afFmt, '')) {
+                  chosenUrl = af.url;
+                  chosenFmt = afFmt;
+                  break;
+                }
+              }
+            }
+          }
+
+          if (!chosenUrl) continue;
+          var durSec = typeof item.duration === 'number' ? (item.duration > 1000 ? item.duration / 1000 : item.duration) : 0;
+          out.push({
+            url: chosenUrl,
+            title: (item.title || 'Public Domain Sound').trim(),
+            license: (item.license || 'cc0').toUpperCase(),
+            source: item.source ? ('Openverse / ' + item.source) : 'Openverse',
+            format: chosenFmt.toUpperCase(),
+            playable: self._canBrowserPlay(chosenFmt, ''),
+            duration: durSec
+          });
+        }
+        return out;
+      })
+      .catch(function () { return []; });
+
+    var fetchWikimedia = global.fetch(wmUrl)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var out = [];
+        if (!data || !data.query || !data.query.pages) return out;
+        var pages = data.query.pages;
+        for (var key in pages) {
+          if (!Object.prototype.hasOwnProperty.call(pages, key)) continue;
+          var page = pages[key];
+          if (!page || !page.imageinfo || !page.imageinfo.length) continue;
+          var info = page.imageinfo[0];
+          var meta = info.extmetadata || {};
+          var licShort = meta.LicenseShortName && meta.LicenseShortName.value ? meta.LicenseShortName.value : '';
+          var licUrl = meta.LicenseUrl && meta.LicenseUrl.value ? meta.LicenseUrl.value : '';
+          if (!self._isVerifiedPublicDomain(licShort, licUrl)) continue;
+          if (!info.url) continue;
+
+          var fmt = self._extractFormat(info.url, '');
+          var cleanTitle = (page.title || 'Wikimedia Audio').replace(/^File:/i, '').replace(/\.[^.]+$/, '');
+          out.push({
+            url: info.url,
+            title: cleanTitle,
+            license: licShort || 'Public Domain',
+            source: 'Wikimedia Commons',
+            format: fmt.toUpperCase(),
+            playable: self._canBrowserPlay(fmt, info.mime || ''),
+            duration: typeof info.duration === 'number' ? info.duration : 0
+          });
+        }
+        return out;
+      })
+      .catch(function () { return []; });
+
+    Promise.all([fetchOpenverse, fetchWikimedia]).then(function (batches) {
+      if (reqId !== self.mooSearch.requestId) return;
+      self.mooSearch.loading = false;
+
+      var merged = [];
+      var seen = {};
+      for (var b = 0; b < batches.length; b++) {
+        var list = batches[b];
+        for (var i = 0; i < list.length; i++) {
+          var item = list[i];
+          if (!seen[item.url]) {
+            seen[item.url] = true;
+            merged.push(item);
+          }
+        }
+      }
+
+      // Sort browser-playable formats first, then shorter sound-effect clips first
+      merged.sort(function (a, b) {
+        if (a.playable !== b.playable) return a.playable ? -1 : 1;
+        var da = a.duration > 0 ? a.duration : 999;
+        var db = b.duration > 0 ? b.duration : 999;
+        return da - db;
+      });
+
+      self.mooSearch.results = merged;
+      if (merged.length === 0) {
+        statusEl.textContent = 'No verified Public Domain audio found for "' + query + '". Try "cow", "cattle", or check your internet connection.';
+      } else {
+        var playableCount = 0;
+        for (var p = 0; p < merged.length; p++) {
+          if (merged[p].playable) playableCount += 1;
+        }
+        statusEl.textContent = 'Found ' + merged.length + ' verified Public Domain recording' + (merged.length === 1 ? '' : 's') +
+          ' (' + playableCount + ' ready for this browser).';
+      }
+      self._renderMooSearchResults();
+    });
+  };
+
+  Game.prototype._togglePreviewUrl = function (url) {
+    var self = this;
+    if (this.mooSearch.previewUrl === url) {
+      this.audio.stopPreview();
+      this.mooSearch.previewUrl = '';
+      this._renderMooSearchResults();
+      return;
+    }
+
+    this.mooSearch.previewUrl = url;
+    this._renderMooSearchResults();
+    this.audio.previewMooUrl(
+      url,
+      function () {
+        if (self.mooSearch.previewUrl === url) {
+          self.mooSearch.previewUrl = '';
+          self._renderMooSearchResults();
+        }
+      },
+      function (errMsg) {
+        if (self.mooSearch.previewUrl === url) {
+          self.mooSearch.previewUrl = '';
+          self._renderMooSearchResults();
+        }
+        self.toast(errMsg || 'Could not preview this audio file.');
+      }
+    );
+  };
+
+  Game.prototype._renderMooSearchResults = function () {
+    var listEl = document.getElementById('moo-search-results');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+
+    var results = this.mooSearch.results;
+    var activeUrl = (this.state.mooSound.online && this.state.mooSound.online.url) ? this.state.mooSound.online.url : '';
+    var isOnlineMode = this.state.mooSound.mode === 'online';
+    var self = this;
+
+    for (var i = 0; i < results.length; i++) {
+      (function (item) {
+        var card = document.createElement('div');
+        var isCurrent = isOnlineMode && activeUrl === item.url;
+        card.className = 'moo-result-card' + (isCurrent ? ' is-selected' : '');
+
+        var info = document.createElement('div');
+        info.className = 'moo-result-info';
+
+        var title = document.createElement('span');
+        title.className = 'moo-result-title';
+        title.textContent = item.title;
+        title.title = item.title;
+
+        var meta = document.createElement('div');
+        meta.className = 'moo-result-meta';
+
+        var lic = document.createElement('span');
+        lic.className = 'license-pill';
+        lic.textContent = item.license;
+        meta.appendChild(lic);
+
+        if (item.format) {
+          var fmt = document.createElement('span');
+          fmt.className = 'fmt-pill' + (item.playable ? '' : ' warn-pill');
+          fmt.textContent = item.playable ? item.format : (item.format + ' (browser may not play)');
+          meta.appendChild(fmt);
+        }
+
+        var srcText = document.createElement('span');
+        var durLabel = self._formatDuration(item.duration);
+        srcText.textContent = item.source + (durLabel ? (' • ' + durLabel) : '');
+        meta.appendChild(srcText);
+
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        var actions = document.createElement('div');
+        actions.className = 'moo-result-actions';
+
+        var prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'btn-secondary btn-sm';
+        prevBtn.textContent = self.mooSearch.previewUrl === item.url ? '⏹ Stop' : '▶ Preview';
+        prevBtn.addEventListener('click', function () {
+          self._togglePreviewUrl(item.url);
+        });
+
+        var useBtn = document.createElement('button');
+        useBtn.type = 'button';
+        useBtn.className = isCurrent ? 'btn-secondary btn-sm' : 'btn-primary btn-sm';
+        useBtn.textContent = isCurrent ? '✓ Active' : 'Use';
+        useBtn.addEventListener('click', function () {
+          self.audio.stopPreview();
+          self.mooSearch.previewUrl = '';
+          self.state.mooSound.online = {
+            url: item.url,
+            title: item.title,
+            license: item.license,
+            source: item.source,
+            format: item.format
+          };
+          self.state.mooSound.mode = 'online';
+          self._applyMooSoundToAudio();
+          self.saveState();
+          self.syncMooBarUI();
+          self._renderMooSearchResults();
+          self.audio.playMoo('normal');
+          self.toast('Selected Public Domain moo: ' + item.title);
+        });
+
+        actions.appendChild(prevBtn);
+        actions.appendChild(useBtn);
+
+        card.appendChild(info);
+        card.appendChild(actions);
+        listEl.appendChild(card);
+      })(results[i]);
+    }
+  };
+
+  Game.prototype._handleLocalMooFile = function (file) {
+    if (!file) return;
+    var name = file.name || 'local-audio';
+    var isAudioType = file.type && file.type.indexOf('audio/') === 0;
+    var hasAudioExt = /\.(mp3|wav|m4a|aac|ogg|oga|flac|webm|opus)$/i.test(name);
+    if (!isAudioType && !hasAudioExt) {
+      this.toast('Please choose an audio file (MP3, WAV, M4A, OGG, etc.).');
+      return;
+    }
+
+    this.audio.stopPreview();
+    if (this._localSessionUrl && global.URL && global.URL.revokeObjectURL) {
+      try { global.URL.revokeObjectURL(this._localSessionUrl); } catch (e) {}
+    }
+
+    var objUrl = (global.URL && global.URL.createObjectURL) ? global.URL.createObjectURL(file) : '';
+    this._localSessionUrl = objUrl;
+    this.state.mooSound.localName = name;
+    this.state.mooSound.localDataUrl = '';
+    this.state.mooSound.mode = 'local';
+    this._applyMooSoundToAudio();
+    this.syncMooBarUI();
+
+    // Persist smaller audio files (<= 1.5 MB) across page reloads via Data URL
+    var self = this;
+    if (file.size <= 1500000 && typeof global.FileReader === 'function') {
+      try {
+        var reader = new global.FileReader();
+        reader.onload = function () {
+          if (typeof reader.result === 'string' && reader.result.indexOf('data:audio/') === 0) {
+            self.state.mooSound.localDataUrl = reader.result;
+            self.saveState();
+          }
+        };
+        reader.readAsDataURL(file);
+      } catch (e) {}
+    } else {
+      this.saveState();
+      this.toast('Loaded "' + name + '" for this session (over 1.5 MB, not saved after reload).');
+    }
+
+    this.audio.playMoo('normal');
+    if (file.size <= 1500000) {
+      this.toast('Using local moo file: ' + name);
+    }
   };
 
   Game.prototype.toast = function (msg) {
