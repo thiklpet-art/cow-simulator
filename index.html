@@ -129,6 +129,28 @@
           <span id="event-chip-text">Barnaby the Bull is visiting!</span>
         </div>
 
+        <!-- Pasture View Switcher (Home Pasture / Sunny Meadow Reserve) -->
+        <div class="pasture-switcher" role="tablist" aria-label="Switch pasture view">
+          <button id="pasture-tab-home" class="pasture-tab active" type="button" role="tab" aria-selected="true" data-pasture="home">
+            <span aria-hidden="true">🏡</span> Home
+          </button>
+          <button id="pasture-tab-reserve" class="pasture-tab" type="button" role="tab" aria-selected="false" data-pasture="reserve">
+            <span aria-hidden="true">🌄</span> Reserve (<span id="reserve-tab-count">0</span>)
+            <span id="reserve-bonus-dot" class="bonus-dot hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Reserve Pasture Harvest & Info Overlay -->
+        <div id="reserve-overlay" class="reserve-overlay hidden">
+          <div class="reserve-info-pill">
+            <strong>🌄 Sunny Meadow Reserve</strong>
+            <span id="reserve-overlay-sub">Tap grown cattle to pet &amp; hear them moo!</span>
+          </div>
+          <button id="collect-reserve-btn" class="btn-primary btn-sm hidden" type="button">
+            🥛 Collect Harvest
+          </button>
+        </div>
+
         <!-- Interactive Milking Mini-Overlay -->
         <div id="milking-panel" class="milking-panel hidden" role="dialog" aria-label="Milking Bella">
           <div class="milking-header">
@@ -250,9 +272,42 @@
           <p id="breeding-status-text" class="muted-note">Healthy cows welcome visits from Barnaby the Bull during the day!</p>
         </div>
 
-        <h3 class="subhead">Calves in the Pasture (<span id="modal-calf-count">0</span>/4 active)</h3>
+        <h3 class="subhead">Select Cow Breed</h3>
+        <div id="breed-grid" class="breed-grid" role="radiogroup" aria-label="Cow breed selection"></div>
+
+        <h3 class="subhead">Visiting Bull &amp; Pasture Gate</h3>
+        <div class="cow-profile-box">
+          <div class="cow-profile-row">
+            <strong>Bull Name:</strong>
+            <input id="bull-name-input" type="text" maxlength="16" value="Barnaby" aria-label="Bull name" class="name-input">
+            <button id="save-bull-name-btn" class="btn-secondary btn-sm" type="button">Rename</button>
+          </div>
+          <div class="gate-control-row">
+            <span class="gate-label">Pasture Gate:</span>
+            <div class="moo-segmented" role="group" aria-label="Bull visit frequency">
+              <button id="gate-mode-manual" class="gate-seg-btn" type="button" data-gate-mode="manual">Manual Only</button>
+              <button id="gate-mode-occasional" class="gate-seg-btn active" type="button" data-gate-mode="occasional">Occasional</button>
+              <button id="gate-mode-frequent" class="gate-seg-btn" type="button" data-gate-mode="frequent">Frequent</button>
+            </div>
+          </div>
+          <div class="gate-actions-row">
+            <p id="gate-mode-hint" class="muted-note">Occasional daytime visits plus Call Bull anytime.</p>
+            <div class="gate-btn-group">
+              <button id="modal-call-bull-btn" class="btn-primary btn-sm" type="button">🐂 Call Bull</button>
+              <button id="modal-send-bull-btn" class="btn-secondary btn-sm hidden" type="button">🚪 Send Home</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead">Home Pasture Calves (<span id="modal-calf-count">0</span>/4 active)</h3>
         <div id="calf-list" class="calf-list">
           <p class="empty-state">No calves yet! Keep Bella well-fed and happy during the day — Barnaby the Bull visits occasionally (or tap "Call Bull").</p>
+        </div>
+
+        <h3 class="subhead">🌄 Sunny Meadow Reserve (<span id="modal-reserve-count">0</span> grown)</h3>
+        <p class="muted-note reserve-perk-note">Grown cattle roam the second pasture and produce a morning harvest (+1 🥛 &amp; +5 🪙 each) every day!</p>
+        <div id="reserve-list" class="calf-list">
+          <p class="empty-state">No grown cattle in the Reserve yet. Move calves here or raise more than 4 calves!</p>
         </div>
         <p id="total-calves-note" class="muted-note">Total calves raised: 0</p>
       </div>
@@ -270,7 +325,7 @@
         <div class="shop-sell-box">
           <div>
             <strong>Sell Fresh Milk</strong>
-            <p class="muted-note">You have <span id="shop-milk-count">0</span> bottles (8 🪙 each).</p>
+            <p class="muted-note">You have <span id="shop-milk-count">0</span> bottles (<span id="shop-milk-price">8</span> 🪙 each).</p>
           </div>
           <button id="sell-milk-btn" class="btn-primary btn-sm" type="button">Sell All</button>
         </div>
